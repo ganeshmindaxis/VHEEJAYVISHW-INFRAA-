@@ -122,17 +122,23 @@ export const Footer: React.FC = () => {
           <p>
             &copy; {year} {COMPANY.legalName}. All rights reserved.
           </p>
-          <p className="text-[12.5px] text-[#9DB2C9]">
-            Developed by{' '}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 text-[12.5px] text-[#9DB2C9]">
+            <span>Developed by</span>
             <a
               href="https://mindaxisinnovation.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#F4F7FB] hover:text-[#45B8FC] underline-offset-4 hover:underline transition-colors"
+              aria-label="Mind Axis Innovation Pvt Ltd"
+              className="inline-flex items-center bg-white rounded-[4px] px-2.5 py-1 shadow-[0_6px_18px_-8px_rgba(0,0,0,0.5)] hover:scale-105 hover:shadow-[0_10px_22px_-8px_rgba(69,184,252,0.45)] transition-all duration-300"
             >
-              Mindaxiss Innovation Pvt Ltd
+              <img
+                src="/images/mindaxis-logo.webp"
+                alt="Mind Axis Innovation Pvt Ltd"
+                className="h-[26px] sm:h-[28px] w-auto object-contain block"
+                loading="lazy"
+              />
             </a>
-          </p>
+          </div>
         </div>
       </div>
     </footer>
