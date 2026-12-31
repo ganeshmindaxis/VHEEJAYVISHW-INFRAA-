@@ -37,11 +37,6 @@ export const ServicesPage: React.FC = () => {
     if (prefersReduced || !rootRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-page-enter]',
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.78, stagger: 0.08, ease: 'power3.out' }
-      );
       gsap.utils.toArray<HTMLElement>('[data-service-block]').forEach((block) => {
         gsap.fromTo(
           block,

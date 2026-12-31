@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import gsap from 'gsap';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -50,19 +49,6 @@ export const ContactPage: React.FC = () => {
       setForm((prev) => ({ ...prev, subject: subj }));
     }
   }, [searchParams]);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !rootRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-page-enter]',
-        { y: 22, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out' }
-      );
-    }, rootRef);
-    return () => ctx.revert();
-  }, []);
 
   const validate = (values: FormState): FormErrors => {
     const next: FormErrors = {};

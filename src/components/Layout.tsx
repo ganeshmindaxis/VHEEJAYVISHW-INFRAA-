@@ -1,5 +1,6 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
+import { ErrorBoundary } from './ErrorBoundary';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { FloatingContact } from './FloatingContact';
@@ -8,6 +9,7 @@ import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import { useGlobalMotion } from '../hooks/useGlobalMotion';
 
 export const Layout: React.FC = () => {
+  const { pathname } = useLocation();
   useSmoothScroll();
   useGlobalMotion();
 
@@ -21,7 +23,9 @@ export const Layout: React.FC = () => {
       </a>
       <Navbar />
       <main id="main-content" className="flex-1 w-full">
-        <Outlet />
+        <ErrorBoundary resetKey={pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <Footer />
       <FloatingContact />

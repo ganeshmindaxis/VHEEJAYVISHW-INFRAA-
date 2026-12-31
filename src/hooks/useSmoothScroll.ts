@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -6,15 +6,18 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * Single persistent Lenis instance synced cleanly with GSAP ScrollTrigger.
+ * On route changes, simply snaps back to top and refreshes triggers without
+ * tearing down Lenis or the GSAP ticker.
+ */
 export function useSmoothScroll() {
   const { pathname } = useLocation();
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      window.scrollTo(0, 0);
-      return;
-    }
+    if (prefersReduced) return;
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -23,6 +26,7 @@ export function useSmoothScroll() {
       touchMultiplier: 1.2,
     });
 
+    lenisRef.current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
 
     const tick = (time: number) => {
@@ -32,18 +36,24 @@ export function useSmoothScroll() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Ensure top of page on route change
-    lenis.scrollTo(0, { immediate: true });
-
-    // Refresh scroll trigger after layout paints
-    const timer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 180);
-
     return () => {
-      window.clearTimeout(timer);
+      lenisRef.current = null;
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
+  }, []);
+
+  useEffect(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 150);
+
+    return () => window.clearTimeout(timer);
   }, [pathname]);
 }

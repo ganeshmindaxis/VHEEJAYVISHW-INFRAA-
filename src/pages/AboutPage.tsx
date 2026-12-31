@@ -20,26 +20,6 @@ export const AboutPage: React.FC = () => {
     if (prefersReduced || !rootRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-about-hero-img]',
-        { scale: 1.08 },
-        { scale: 1, duration: 1.25, ease: 'power2.out' }
-      );
-      gsap.to('[data-about-hero-img]', {
-        yPercent: 12,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '[data-about-hero]',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-      gsap.fromTo(
-        '[data-page-enter]',
-        { y: 22, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out' }
-      );
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
         gsap.fromTo(
           el,

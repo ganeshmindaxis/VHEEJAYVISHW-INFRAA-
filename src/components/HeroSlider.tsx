@@ -2,11 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { COMPANY } from '../data/company';
 
-gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
+gsap.registerPlugin(ScrollTrigger);
 
 interface HeroSlide {
   id: string;
@@ -208,32 +207,16 @@ export const HeroSlider: React.FC = () => {
     const copy = stack.querySelector('[data-anim-copy]');
     const btnLeft = stack.querySelector('[data-anim-btn-left]');
     const btnRight = stack.querySelector('[data-anim-btn-right]');
-    const eyebrowTextEl = stack.querySelector<HTMLElement>('[data-slide-eyebrow]');
 
     const tl = gsap.timeline({
       defaults: { ease: 'power3.out' },
       delay: prevIndex === null ? 0.1 : 0.22,
     });
 
-    // Eyebrow pill glides smoothly from LEFT
+    // Eyebrow pill glides smoothly from LEFT (pure React-safe transform/opacity)
     if (pill) {
       gsap.killTweensOf(pill);
       tl.fromTo(pill, { x: -58, opacity: 0 }, { x: 0, opacity: 1, duration: 1.15 });
-    }
-    if (eyebrowTextEl) {
-      gsap.killTweensOf(eyebrowTextEl);
-      tl.to(
-        eyebrowTextEl,
-        {
-          duration: 1.15,
-          scrambleText: {
-            text: SLIDES[activeIndex].eyebrow,
-            chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
-            speed: 0.42,
-          },
-        },
-        '<'
-      );
     }
 
     // Headline Line 1 glides smoothly from LEFT, Line 2 accent from RIGHT
