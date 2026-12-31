@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0A1626;
+  --color-navy-soft: #112238;
+  --color-slate-steel: #1E3552;
+  --color-steel-muted: #46617E;
+  --color-ice: #F4F7FB;
+  --color-mist: #E8EEF6;
+  --color-hairline: #D0DBE8;
+  --color-brand-blue: #0182DE;
+  --color-brand-blue-dark: #0067B8;
+  --color-brand-sky: #45B8FC;
+  --color-ink: #0F1D2E;
+  --color-ink-muted: #516276;
+
+  --font-display: "Archivo", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ice);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-ice);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-blue);
+    color: #fff;
+  }
+}
+
+/* Smooth scrolling compatibility with Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Architectural hairline utilities */
+.hairline-light {
+  border-color: #D0DBE8;
+}
+.hairline-dark {
+  border-color: rgba(208, 219, 232, 0.14);
+}
+
+/* Subtle architectural grid texture for dark sections */
+.bg-arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(69, 184, 252, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(69, 184, 252, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Image reveal & hover polish */
+.img-zoom-wrap {
+  overflow: hidden;
+}
+.img-zoom-wrap img {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.img-zoom-wrap:hover img,
+.group:hover .img-zoom-wrap img {
+  transform: scale(1.045);
+}
+
+/* Subtle underline slide link */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* GSAP image reveal frame */
+.gsap-img-frame {
+  overflow: hidden;
+  will-change: clip-path, transform;
+}
+.gsap-img-frame img {
+  will-change: transform;
+}
+
+/* Smooth hover lift card with animated bottom sweep line */
+.card-elevate {
+  position: relative;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+.card-elevate::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0182de, #23b2fe, #0067b8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.card-elevate:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 24px 48px -20px rgba(1, 130, 222, 0.24);
+  border-color: rgba(1, 130, 222, 0.65);
+}
+.card-elevate:hover::after {
+  transform: scaleX(1);
+}
+
+/* Accessibility focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
