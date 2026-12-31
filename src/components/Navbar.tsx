@@ -212,6 +212,17 @@ export const Navbar: React.FC = () => {
               )}
             </NavLink>
 
+            <NavLink to="/careers" className={navLinkClass}>
+              {({ isActive }) => (
+                <>
+                  Careers
+                  {isActive && (
+                    <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#0182DE] rounded-full" />
+                  )}
+                </>
+              )}
+            </NavLink>
+
             <NavLink to="/contact" className={navLinkClass}>
               {({ isActive }) => (
                 <>
@@ -326,7 +337,8 @@ export const Navbar: React.FC = () => {
             {[
               { label: 'Products & Services', to: '/services', num: '04' },
               { label: 'Projects', to: '/projects', num: '05' },
-              { label: 'Contact', to: '/contact', num: '06' },
+              { label: 'Careers', to: '/careers', num: '06' },
+              { label: 'Contact', to: '/contact', num: '07' },
             ].map((item) => (
               <NavLink
                 key={item.to}

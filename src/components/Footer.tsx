@@ -36,6 +36,7 @@ export const Footer: React.FC = () => {
                 { label: 'About the Company', to: '/about' },
                 { label: 'Products & Services', to: '/services' },
                 { label: 'Projects / Work', to: '/projects' },
+                { label: 'Careers', to: '/careers' },
                 { label: 'Contact Us', to: '/contact' },
               ].map((item) => (
                 <li key={item.to}>
