@@ -83,6 +83,39 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     { scope: wrapRef, dependencies: [title, description] }
   );
 
+  const handleHeadingHover = () => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !wrapRef.current) return;
+    const wordEls = wrapRef.current.querySelectorAll<HTMLElement>('[data-sh-word]');
+    if (!wordEls.length) return;
+
+    const restColor = tone === 'dark' ? '#F4F7FB' : '#0A1626';
+    const accentColor = tone === 'dark' ? '#45B8FC' : '#0182DE';
+
+    gsap.killTweensOf(wordEls, 'rotateX,y,color');
+    gsap
+      .timeline({ defaults: { ease: 'power2.out' } })
+      .to(wordEls, {
+        rotateX: 90,
+        y: -4,
+        color: accentColor,
+        duration: 0.2,
+        stagger: 0.028,
+      })
+      .to(
+        wordEls,
+        {
+          rotateX: 0,
+          y: 0,
+          color: restColor,
+          duration: 0.34,
+          stagger: 0.028,
+          ease: 'back.out(1.6)',
+        },
+        0.16
+      );
+  };
+
   return (
     <div
       ref={wrapRef}
@@ -107,7 +140,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       </div>
 
       <Tag
-        className={`font-[var(--font-display)] font-semibold tracking-[-0.028em] leading-[1.14] flex flex-wrap gap-x-[0.25em] gap-y-0.5 ${
+        onMouseEnter={handleHeadingHover}
+        className={`cursor-default font-[var(--font-display)] font-semibold tracking-[-0.028em] leading-[1.14] flex flex-wrap gap-x-[0.25em] gap-y-0.5 ${
           align === 'center' ? 'justify-center' : ''
         } ${
           as === 'h1'

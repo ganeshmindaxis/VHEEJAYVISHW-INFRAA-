@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import gsap from 'gsap';
 import { BrandLogo } from './BrandLogo';
+import { Topbar } from './Topbar';
 import { COMPANY } from '../data/company';
 import { VERTICALS } from '../data/verticals';
 
@@ -97,11 +98,16 @@ export const Navbar: React.FC = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-[#D0DBE8] py-3 shadow-[0_8px_30px_-20px_rgba(10,22,38,0.22)]'
-            : 'bg-white/90 backdrop-blur-md border-b border-[#D0DBE8]/70 py-3.5 sm:py-4'
+            ? 'bg-white/95 backdrop-blur-md border-b border-[#D0DBE8] shadow-[0_8px_30px_-20px_rgba(10,22,38,0.22)]'
+            : 'bg-white/90 backdrop-blur-md border-b border-[#D0DBE8]/70'
         }`}
       >
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-6">
+        <Topbar collapsed={scrolled} />
+        <div
+          className={`mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-6 transition-all duration-300 ${
+            scrolled ? 'py-3' : 'py-3.5 sm:py-4'
+          }`}
+        >
           <Link to="/" aria-label={`${COMPANY.legalName} — Home`} className="shrink-0">
             <BrandLogo variant="dark" />
           </Link>
@@ -265,7 +271,7 @@ export const Navbar: React.FC = () => {
         <div
           id="mobile-navigation"
           ref={drawerRef}
-          className="fixed inset-0 z-40 bg-[#0A1626] text-[#F4F7FB] pt-24 pb-10 px-6 flex flex-col justify-between overflow-y-auto lg:hidden"
+          className="fixed inset-0 z-40 bg-[#0A1626] text-[#F4F7FB] pt-28 pb-10 px-6 flex flex-col justify-between overflow-y-auto lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col border-t border-white/12">
             {[

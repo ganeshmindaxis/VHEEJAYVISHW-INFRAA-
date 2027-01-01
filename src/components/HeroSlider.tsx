@@ -345,23 +345,37 @@ export const HeroSlider: React.FC = () => {
           );
         })}
 
-        {/* Balanced Soft Light Center Scrim keeping product imagery vivid around edges */}
-        <div className="absolute inset-0 z-30 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.88)_0%,rgba(244,247,251,0.68)_52%,rgba(10,22,38,0.22)_100%)]" />
-        <div className="absolute inset-0 z-30 bg-gradient-to-t from-[#0A1626]/58 via-transparent to-white/25" />
+        {/* Balanced Airy Daylight Scrim keeping construction photography vivid & text razor-crisp */}
+        <div className="absolute inset-0 z-30 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(244,248,252,0.74)_46%,rgba(10,22,38,0.22)_100%)]" />
+        <div className="absolute inset-0 z-30 bg-gradient-to-t from-[#0A1626]/60 via-transparent to-white/25" />
+
+        {/* Ambient Prism Light-Refraction Flares */}
+        <span
+          aria-hidden="true"
+          className="prism-orb absolute -top-20 left-[12%] z-30 w-[340px] h-[340px] bg-gradient-to-br from-[#45B8FC]/38 via-[#67E8F9]/22 to-transparent"
+        />
+        <span
+          aria-hidden="true"
+          className="prism-orb prism-orb-delay absolute top-[22%] right-[10%] z-30 w-[320px] h-[320px] bg-gradient-to-bl from-[#818CF8]/26 via-[#45B8FC]/24 to-transparent"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-30 bg-[linear-gradient(122deg,transparent_18%,rgba(103,232,249,0.08)_36%,rgba(255,255,255,0.18)_46%,rgba(129,140,248,0.08)_56%,transparent_72%)]"
+        />
       </div>
 
       {/* Centered Slide Copy */}
       <div className="relative z-40 flex-1 flex items-center justify-center mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12 py-10 sm:py-12">
-        <div ref={textStackRef} className="max-w-2xl lg:max-w-3xl mx-auto text-center flex flex-col items-center">
+        <div ref={textStackRef} className="max-w-3xl mx-auto text-center flex flex-col items-center">
           <div
             data-anim-pill
-            className="inline-flex items-center gap-2.5 bg-white/92 backdrop-blur-sm border border-[#0182DE]/25 px-4 py-1.5 rounded-full mb-4 shadow-[0_8px_24px_-12px_rgba(1,130,222,0.3)] will-change-transform"
+            className="inline-flex items-center gap-2.5 bg-white/85 backdrop-blur-md border border-[#0182DE]/22 px-4 py-1.5 rounded-full mb-5 shadow-[0_8px_22px_-10px_rgba(1,130,222,0.28)] will-change-transform"
           >
-            <span className="w-2 h-2 rounded-full bg-[#0182DE]" aria-hidden="true" />
+            <span className="w-2 h-2 rounded-full bg-[#0182DE] animate-pulse" aria-hidden="true" />
             <span
               key={`eyebrow-${current.id}`}
               data-slide-eyebrow
-              className="font-[var(--font-mono)] text-[11.5px] sm:text-[12px] uppercase tracking-[0.15em] text-[#0067B8] font-bold"
+              className="text-[11.5px] sm:text-[12px] uppercase tracking-[0.14em] text-[#0067B8] font-bold"
             >
               {current.eyebrow}
             </span>
@@ -369,29 +383,36 @@ export const HeroSlider: React.FC = () => {
 
           <h1
             key={`h1-${current.id}`}
-            className="font-[var(--font-display)] font-semibold text-[clamp(1.85rem,3.25vw,3.05rem)] leading-[1.1] tracking-[-0.03em] text-[#0A1626] overflow-visible"
+            className="font-bold text-[clamp(2rem,3.6vw,3.35rem)] leading-[1.09] tracking-[-0.025em] text-[#0A1626] overflow-visible"
           >
             <span data-anim-line-1 className="block will-change-transform">
               {current.titleLine1}
             </span>
-            <span data-anim-line-2 className="block text-[#0182DE] mt-1 will-change-transform">
+            <span data-anim-line-2 className="block text-[#0182DE] mt-1.5 will-change-transform">
               {current.titleAccent}
             </span>
           </h1>
 
+          {/* Sleek Minimal Accent Rule */}
+          <span
+            aria-hidden="true"
+            className="mt-5 h-[2.5px] w-16 rounded-full bg-gradient-to-r from-[#45B8FC] via-[#0182DE] to-[#0067B8]"
+          />
+
+          {/* Clean Unboxed Premium Subheadline (No Clunky Card) */}
           <p
             data-anim-copy
-            className="mt-5 max-w-2xl border-t-[3px] border-[#0182DE] bg-white/90 backdrop-blur-sm px-6 py-3.5 rounded-b-[4px] shadow-[0_12px_30px_-14px_rgba(10,22,38,0.22)] text-[14.5px] sm:text-[15.5px] leading-[1.62] text-[#0A1626] font-semibold text-center will-change-transform"
+            className="mt-4 max-w-2xl text-[15.5px] sm:text-[17px] leading-[1.68] text-[#17283D] font-medium text-center will-change-transform [text-shadow:0_1px_12px_rgba(255,255,255,0.9)]"
           >
             {current.highlightCopy}
           </p>
 
-          <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto">
+          <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 w-full sm:w-auto">
             {current.ctaTo.startsWith('/#') ? (
               <a
                 data-anim-btn-left
                 href={current.ctaTo.slice(1)}
-                className="inline-flex items-center justify-center gap-2 bg-[#0182DE] hover:bg-[#0067B8] text-white px-6 py-3 text-[12.5px] font-medium uppercase tracking-[0.06em] transition-all rounded-[3px] shadow-[0_14px_28px_-12px_rgba(1,130,222,0.55)] will-change-transform"
+                className="inline-flex items-center justify-center gap-2 bg-[#0182DE] hover:bg-[#0067B8] text-white px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.07em] transition-all duration-300 rounded-full shadow-[0_14px_30px_-10px_rgba(1,130,222,0.65)] hover:-translate-y-0.5 will-change-transform"
               >
                 {current.ctaLabel}
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -400,7 +421,7 @@ export const HeroSlider: React.FC = () => {
               <Link
                 data-anim-btn-left
                 to={current.ctaTo}
-                className="inline-flex items-center justify-center gap-2 bg-[#0182DE] hover:bg-[#0067B8] text-white px-6 py-3 text-[12.5px] font-medium uppercase tracking-[0.06em] transition-all rounded-[3px] shadow-[0_14px_28px_-12px_rgba(1,130,222,0.55)] will-change-transform"
+                className="inline-flex items-center justify-center gap-2 bg-[#0182DE] hover:bg-[#0067B8] text-white px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.07em] transition-all duration-300 rounded-full shadow-[0_14px_30px_-10px_rgba(1,130,222,0.65)] hover:-translate-y-0.5 will-change-transform"
               >
                 {current.ctaLabel}
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -409,7 +430,7 @@ export const HeroSlider: React.FC = () => {
             <Link
               data-anim-btn-right
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-white/94 hover:bg-[#0A1626] border border-[#0A1626]/20 hover:border-[#0A1626] text-[#0A1626] hover:text-white px-6 py-3 text-[12.5px] font-medium uppercase tracking-[0.06em] transition-all rounded-[3px] will-change-transform"
+              className="inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-[#0A1626] backdrop-blur-md border border-[#0A1626]/18 hover:border-[#0A1626] text-[#0A1626] hover:text-white px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.07em] transition-all duration-300 rounded-full shadow-[0_10px_24px_-12px_rgba(10,22,38,0.22)] hover:-translate-y-0.5 will-change-transform"
             >
               Request a Quote
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -419,7 +440,7 @@ export const HeroSlider: React.FC = () => {
       </div>
 
       {/* Bottom Interactive Product Thumbnail Selector + Progress Bars */}
-      <div className="relative z-40 mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12 pb-5 sm:pb-6">
+      <div className="relative z-40 mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12 pb-12 sm:pb-16">
         <div className="flex items-center justify-between gap-4">
           <div
             role="tablist"
@@ -492,6 +513,38 @@ export const HeroSlider: React.FC = () => {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Smooth Sweeping Curved Arch Bottom Border Seamlessly Flowing Into Marquee */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-11 sm:h-16 overflow-hidden leading-none"
+      >
+        <svg
+          viewBox="0 0 1440 96"
+          preserveAspectRatio="none"
+          className="block w-full h-full"
+        >
+          {/* Soft floating sky-blue curved ribbon above the hero bottom border */}
+          <path
+            d="M0,4 C420,86 1020,86 1440,4 L1440,96 L0,96 Z"
+            fill="#45B8FC"
+            fillOpacity="0.28"
+          />
+          {/* Main curved Midnight Navy border matching KineticMarquee directly below */}
+          <path
+            d="M0,22 C420,100 1020,100 1440,22 L1440,96 L0,96 Z"
+            fill="#0A1626"
+          />
+          {/* Crisp sky-blue highlight rim tracing the exact curved border */}
+          <path
+            d="M0,22 C420,100 1020,100 1440,22"
+            fill="none"
+            stroke="#45B8FC"
+            strokeWidth="3"
+            strokeOpacity="0.82"
+          />
+        </svg>
       </div>
     </section>
   );

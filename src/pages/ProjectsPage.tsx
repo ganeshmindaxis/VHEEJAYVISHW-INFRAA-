@@ -141,7 +141,7 @@ export const ProjectsPage: React.FC = () => {
         ]}
         eyebrow="Project Portfolio"
         title="Current & completed industrial projects."
-        description="Browse ongoing executions and completed projects across industrial construction, RCC & civil works, structural steel erection, and site development."
+        description="Browse ongoing executions and completed projects across industrial construction, RCC & civil works, heavy steel fabrication, PEB erection, and site development."
         image="/images/civil-site-development.webp"
         imageAlt="Industrial site development, approach road compaction, and drainage construction"
       />
@@ -287,8 +287,8 @@ export const ProjectsPage: React.FC = () => {
 
       <CtaBand
         eyebrow="Share Your Requirement"
-        title="Have an upcoming industrial project to discuss?"
-        description="Get in touch with our team to review roofing profiles, insulated wall systems, EPC construction, or structural purlin requirements."
+        title="Have a civil construction or heavy fabrication project to discuss?"
+        description="Get in touch with our team to review industrial building construction, RCC foundations, heavy steel fabrication, or PEB erection requirements."
       />
     </div>
   );

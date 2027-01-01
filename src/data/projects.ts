@@ -3,6 +3,7 @@ export type ProjectCategory =
   | 'Industrial Construction'
   | 'Civil & RCC Works'
   | 'Structural & PEB'
+  | 'Steel Fabrication'
   | 'Site Development';
 
 export type ProjectPhase = 'all' | 'current' | 'completed';
@@ -29,6 +30,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   'Industrial Construction',
   'Civil & RCC Works',
   'Structural & PEB',
+  'Steel Fabrication',
   'Site Development',
 ];
 
@@ -417,6 +419,103 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Project Status', value: 'Completed' },
       { label: 'Sector', value: 'Engineering & Industrial' },
       { label: 'Work Scope', value: 'Campus Civil & Steel Works' },
+      { label: 'Documentation', value: 'Available on Request' },
+    ],
+  },
+  // ===================== 3 LARGE-SCALE STEEL FABRICATION PROJECTS =====================
+  {
+    slug: 'heavy-portal-frame-truss-fabrication',
+    code: 'PRJ-13',
+    title: 'Heavy Steel Portal-Frame & Truss Fabrication',
+    phase: 'completed',
+    category: 'Steel Fabrication',
+    location: 'Chakan MIDC, Maharashtra',
+    status: 'Completed',
+    image: '/images/service-purlins.webp',
+    imageAlt: 'Fabricated heavy steel portal frames, bolted apex splice plates, wind bracing, and skylight roof bay',
+    gallery: [
+      '/images/service-purlins.webp',
+      '/images/civil-structural-erection.webp',
+      '/images/civil-industrial-construction.webp',
+    ],
+    summary:
+      'Large-scale fabricated steel portal rafters, bolted knee/apex splice plates, cross-bracing, and roof purlin assembly.',
+    overview:
+      'High-tonnage structural steel fabrication and erection built for wide clear-span industrial operations—featuring precision built-up plate girders, bolted moment connections, continuous roof skylight framing, and aligned bracing.',
+    scope: [
+      'Built-up plate girder columns and tapered steel rafters',
+      'Precision gusset, knee, and apex bolted splice plate fabrication',
+      'Cold-formed roof purlins, sag rods, and cross-bracing alignment',
+      'Surface preparation, primer coating, and erection torque checks',
+    ],
+    specs: [
+      { label: 'Project Status', value: 'Completed' },
+      { label: 'Sector', value: 'Heavy Steel Fabrication' },
+      { label: 'Work Scope', value: 'Portal Frames & Trusses' },
+      { label: 'Documentation', value: 'Available on Request' },
+    ],
+  },
+  {
+    slug: 'long-span-arched-steel-canopy',
+    code: 'PRJ-14',
+    title: 'Multi-Dock Steel Shed & Canopy Fabrication',
+    phase: 'completed',
+    category: 'Steel Fabrication',
+    location: 'Pune District, Maharashtra',
+    status: 'Completed',
+    image: '/images/project-logistics-hub.webp',
+    imageAlt: 'Completed wide-span fabricated steel warehouse shed with multiple loading dock bays, canopy overhang, and concrete apron',
+    gallery: [
+      '/images/project-logistics-hub.webp',
+      '/images/completed-loading-canopy.webp',
+      '/images/civil-structural-erection.webp',
+    ],
+    summary:
+      'Wide-span fabricated steel warehouse enclosure featuring structural dock canopies, louvered wall bays, and finished loading apron.',
+    overview:
+      'Heavy-duty steel fabrication and enclosure delivery engineered for high-volume dispatch operations—uniting primary portal framing, cantilevered dock canopies, louvered ventilation bays, and durable concrete aprons.',
+    scope: [
+      'Fabricated steel portal columns, rafters, and braced bay framing',
+      'Cantilevered loading-dock canopies and protective edge trims',
+      'Structural wall girts, louvered intake bays, and dock shutters',
+      'Dimensional alignment, primer coating, and handover inspection',
+    ],
+    specs: [
+      { label: 'Project Status', value: 'Completed' },
+      { label: 'Sector', value: 'Industrial Steel Fabrication' },
+      { label: 'Work Scope', value: 'Steel Shed & Dock Canopies' },
+      { label: 'Documentation', value: 'Available on Request' },
+    ],
+  },
+  {
+    slug: 'fabrication-bay-eot-crane-gantry',
+    code: 'PRJ-15',
+    title: 'Heavy Fabrication Bay & EOT Crane Gantry',
+    phase: 'completed',
+    category: 'Steel Fabrication',
+    location: 'Ranjangaon Belt, Maharashtra',
+    status: 'Completed',
+    image: '/images/about-steel-facility.webp',
+    imageAlt: 'Wide-span fabricated steel industrial workshop hall featuring overhead EOT crane gantry girders and braced portal columns',
+    gallery: [
+      '/images/about-steel-facility.webp',
+      '/images/civil-structural-erection.webp',
+      '/images/service-purlins.webp',
+    ],
+    summary:
+      'Wide-span industrial workshop hall engineered with heavy crane-girder brackets, EOT gantry beams, and braced steel columns.',
+    overview:
+      'Built to accommodate heavy industrial handling operations, integrating reinforced steel crane columns, continuous overhead EOT gantry girders, ridge skylight monitors, and rigid lateral wind bracing.',
+    scope: [
+      'Heavy stepped steel columns with welded crane bracket corbels',
+      'Continuous EOT crane runway gantry girders and rail alignment',
+      'Cross-braced bay framing and natural daylight skylight trusses',
+      'Load-path verification, protective coating, and handover logs',
+    ],
+    specs: [
+      { label: 'Project Status', value: 'Completed' },
+      { label: 'Sector', value: 'Industrial Fabrication Hall' },
+      { label: 'Work Scope', value: 'Crane Gantry & Steel Bay' },
       { label: 'Documentation', value: 'Available on Request' },
     ],
   },

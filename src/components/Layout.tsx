@@ -22,7 +22,7 @@ export const Layout: React.FC = () => {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content" className="flex-1 w-full">
+      <main id="main-content" className="flex-1 w-full pt-9">
         <ErrorBoundary resetKey={pathname}>
           <Outlet />
         </ErrorBoundary>

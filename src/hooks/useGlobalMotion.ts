@@ -242,7 +242,7 @@ export function useGlobalMotion() {
           });
 
           // 7. Footer columns cascade reveal
-          const footerCols = document.querySelectorAll('footer > div > div:first-child > div');
+          const footerCols = document.querySelectorAll('footer .grid > div');
           if (footerCols.length) {
             gsap.fromTo(
               footerCols,

@@ -8,6 +8,7 @@ const MARQUEE_ITEMS = [
   'Industrial Building Construction',
   'RCC & Concrete Foundations',
   'Site Development & Earthwork',
+  'Heavy Steel Fabrication',
   'Structural Steel & PEB Erection',
   'Approach Roads & Drainage',
   'Compound & Retaining Walls',
@@ -60,7 +61,7 @@ export const KineticMarquee: React.FC = () => {
       onMouseEnter={() => handleSpeed(0.28)}
       onMouseLeave={() => handleSpeed(1)}
       aria-label="Core capabilities ticker"
-      className="relative bg-[#0A1626] border-y border-white/10 py-3.5 overflow-hidden select-none"
+      className="relative bg-[#0A1626] border-b border-white/10 py-3.5 overflow-hidden select-none"
     >
       {/* Subtle edge fades */}
       <div
