@@ -5,14 +5,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const MARQUEE_ITEMS = [
-  'PPGI & Galvalume Roofing',
-  'Insulated PUF Panels',
-  'Cold-Formed C & Z Purlins',
-  'Industrial Contracting & EPC',
-  'Curved & Crimped Roofing',
-  'Ridge Ventilators & Louvers',
-  'Cut-to-Length up to 14m',
-  'PEB Fabrication & Erection',
+  'Industrial Building Construction',
+  'RCC & Concrete Foundations',
+  'Site Development & Earthwork',
+  'Structural Steel & PEB Erection',
+  'Approach Roads & Drainage',
+  'Compound & Retaining Walls',
+  'Masonry, Plastering & Waterproofing',
+  'QA/QC & Site Supervision',
 ];
 
 export const KineticMarquee: React.FC = () => {

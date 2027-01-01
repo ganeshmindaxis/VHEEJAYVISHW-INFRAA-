@@ -1,16 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHero } from '../components/PageHero';
 import { CtaBand } from '../components/CtaBand';
 import { SERVICES } from '../data/services';
 
-gsap.registerPlugin(ScrollTrigger);
-
-type FilterKey = 'all' | 'products' | 'epc';
+type FilterKey = 'all' | 'civil' | 'structural';
 
 export const ServicesPage: React.FC = () => {
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -32,34 +28,11 @@ export const ServicesPage: React.FC = () => {
     }
   }, [hash]);
 
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !rootRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('[data-service-block]').forEach((block) => {
-        gsap.fromTo(
-          block,
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: block, start: 'top 86%', once: true },
-          }
-        );
-      });
-    }, rootRef);
-
-    return () => ctx.revert();
-  }, [filter]);
-
   return (
     <div ref={rootRef} className="pt-[66px] sm:pt-[72px]">
       <SeoHead
-        title="Products & Services"
-        description="Complete industrial products and EPC services from VHEEJAYVISHW INFRAA PVT LTD: PPGI & Galvalume roofing sheets, curved roofing, PUF panels, C & Z purlins, ventilators, roll forming, industrial construction, PEB erection, QA/QC, and commissioning."
+        title="Construction & Civil Services"
+        description="Industrial construction and civil engineering services from VHEEJAYVISHW INFRAA PVT LTD: factory construction, RCC foundations, site development, roads & drainage, structural steel & PEB erection, masonry, plastering, waterproofing, and QA/QC supervision."
         path="/services"
       />
 
@@ -67,27 +40,27 @@ export const ServicesPage: React.FC = () => {
       <PageHero
         breadcrumbs={[
           { label: 'Home', to: '/' },
-          { label: 'Products & Services' },
+          { label: 'Services' },
         ]}
-        eyebrow="Products & EPC Services"
-        title="Integrated steel products and industrial construction services."
-        description="Explore both our precision roofing & PEB product catalog and our end-to-end industrial construction, QA/QC, and commissioning capabilities."
-        image="/images/service-roofing-sheets.webp"
-        imageAlt="Precision profiled PPGI and Galvalume industrial metal roofing sheets"
+        eyebrow="Construction & Civil Works"
+        title="Focused industrial construction and civil engineering services."
+        description="Explore our core construction capabilities across RCC foundations, site development, industrial buildings, structural steel erection, masonry, and QA/QC supervision."
+        image="/images/civil-structural-erection.webp"
+        imageAlt="Wide-span pre-engineered steel and civil foundation construction in progress"
       />
 
       {/* Filter Bar */}
       <div className="bg-white border-b border-[#D0DBE8]">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-4 flex flex-wrap items-center gap-2.5">
           {[
-            { key: 'all' as FilterKey, label: `All Offerings (${SERVICES.length})` },
+            { key: 'all' as FilterKey, label: `All Services (${SERVICES.length})` },
             {
-              key: 'products' as FilterKey,
-              label: `Steel & PEB Products (${SERVICES.filter((s) => s.group === 'products').length})`,
+              key: 'civil' as FilterKey,
+              label: `Construction & Civil (${SERVICES.filter((s) => s.group === 'civil').length})`,
             },
             {
-              key: 'epc' as FilterKey,
-              label: `Industrial & EPC Services (${SERVICES.filter((s) => s.group === 'epc').length})`,
+              key: 'structural' as FilterKey,
+              label: `Structural & QA/QC (${SERVICES.filter((s) => s.group === 'structural').length})`,
             },
           ].map((tab) => {
             const active = filter === tab.key;

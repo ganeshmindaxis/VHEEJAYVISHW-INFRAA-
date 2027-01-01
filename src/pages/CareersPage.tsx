@@ -34,29 +34,29 @@ const PHONE_RE = /^[+]?[\d\s\-()]{8,18}$/;
 
 const GALLERY_ITEMS = [
   {
-    src: '/images/hero-infrastructure-light.webp',
-    alt: 'Corporate office and industrial engineering campus',
-    label: 'Office Campus',
+    src: '/images/civil-industrial-construction.webp',
+    alt: 'Active industrial factory building construction with crane and portal frames',
+    label: 'Construction Site',
   },
   {
-    src: '/images/vertical-industrial-epc.webp',
-    alt: 'Industrial PEB facility and project site',
-    label: 'Project Sites',
+    src: '/images/civil-rcc-foundations.webp',
+    alt: 'RCC isolated column footings, rebar cages, and active concrete pouring',
+    label: 'RCC & Foundations',
   },
   {
-    src: '/images/service-roll-forming.webp',
-    alt: 'Precision steel roll-forming manufacturing floor',
-    label: 'Manufacturing',
+    src: '/images/civil-structural-erection.webp',
+    alt: 'Wide-span structural steel portal frame erection with concrete pedestals',
+    label: 'Structural Steel',
   },
   {
-    src: '/images/quality-engineering.webp',
-    alt: 'Engineer reviewing steel roofing profiles and CAD drawings',
-    label: 'Engineering',
+    src: '/images/civil-masonry-plastering.webp',
+    alt: 'AAC block masonry, scaffolding, plastering, and site plumb inspection',
+    label: 'Masonry & Civil',
   },
   {
-    src: '/images/project-logistics-hub.webp',
-    alt: 'Completed industrial logistics warehouse milestone',
-    label: 'Milestones',
+    src: '/images/civil-qaqc-supervision.webp',
+    alt: 'Civil engineers reviewing structural blueprint drawings on site',
+    label: 'Site Supervision',
   },
 ] as const;
 
@@ -206,7 +206,7 @@ export const CareersPage: React.FC = () => {
     <div ref={rootRef} className="pt-[66px] sm:pt-[72px]">
       <SeoHead
         title="Careers"
-        description={`Careers at ${COMPANY.legalName}. Explore open roles across engineering, site execution, detailing, sales, and manufacturing in Pune.`}
+        description={`Careers at ${COMPANY.legalName}. Explore open roles across civil engineering, site execution, QA/QC, billing, and structural detailing in Pune.`}
         path="/careers"
       />
 
@@ -218,9 +218,9 @@ export const CareersPage: React.FC = () => {
         ]}
         eyebrow="Careers"
         title="Grow your career with Vheejayvishw Infraa."
-        description="Build meaningful industrial infrastructure in a merit-based workplace focused on practical growth, mutual respect, and lasting teamwork."
-        image="/images/about-steel-facility.webp"
-        imageAlt="Modern precision steel roll-forming facility"
+        description="Build lasting civil and industrial construction projects in a safety-first, merit-based workplace focused on practical site growth and teamwork."
+        image="/images/civil-qaqc-supervision.webp"
+        imageAlt="Civil engineers reviewing structural drawings on an active construction site"
       />
 
       {/* Work Culture Intro + Compact 4-Column Strip */}

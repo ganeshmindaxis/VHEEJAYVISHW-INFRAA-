@@ -14,9 +14,9 @@
   --color-ink: #0F1D2E;
   --color-ink-muted: #516276;
 
-  --font-display: "Archivo", "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -36,8 +36,8 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    font-family: var(--font-sans);
+    letter-spacing: -0.015em;
   }
 
   ::selection {

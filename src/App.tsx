@@ -21,6 +21,9 @@ export const App: React.FC = () => {
             <Route index element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/verticals" element={<Navigate to="/verticals/industrial" replace />} />
+            <Route path="/verticals/steel-peb" element={<Navigate to="/verticals/civil-structural" replace />} />
+            <Route path="/verticals/real-estate" element={<Navigate to="/verticals/industrial" replace />} />
+            <Route path="/verticals/rentals" element={<Navigate to="/verticals/industrial" replace />} />
             <Route path="/verticals/:slug" element={<VerticalPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/projects" element={<ProjectsPage />} />

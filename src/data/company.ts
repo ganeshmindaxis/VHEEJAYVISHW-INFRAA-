@@ -1,7 +1,7 @@
 export const COMPANY = {
   legalName: 'VHEEJAYVISHW INFRAA PVT LTD',
   shortName: 'VHEEJAYVISHW',
-  tagline: 'Precision Steel & PEB Infrastructure',
+  tagline: 'Industrial Construction & Civil Engineering',
   domain: 'vheejayvishw.com',
   websiteUrl: 'https://vheejayvishw.com',
 
@@ -47,27 +47,27 @@ export const COMPANY = {
 export const KEY_CAPABILITIES = [
   {
     code: 'SPEC-01',
-    label: 'Custom Roll Forming',
-    value: 'Up to 14m',
-    detail: 'Cut-to-length profiling engineered to reduce site overlap and material waste.',
+    label: 'Core Focus',
+    value: 'Civil & RCC',
+    detail: 'Foundations, plinth beams, columns, retaining walls, and industrial superstructures.',
   },
   {
     code: 'SPEC-02',
-    label: 'Core Focus',
-    value: 'PEB Systems',
-    detail: 'Roofing sheets, insulated panels, secondary C & Z framing, and accessories.',
+    label: 'Structural Scope',
+    value: 'PEB & Steel',
+    detail: 'Wide-span portal frames, bracing, secondary purlins, and shed erection.',
   },
   {
     code: 'SPEC-03',
-    label: 'Delivery Scope',
+    label: 'Delivery Model',
     value: 'Turnkey EPC',
-    detail: 'End-to-end civil construction, steel framing, cladding, and commissioning.',
+    detail: 'End-to-end site development, civil execution, masonry, and project handover.',
   },
   {
     code: 'SPEC-04',
     label: 'Primary Base',
     value: 'Pune, India',
-    detail: 'Serving industrial plants, warehouses, and commercial projects across Maharashtra.',
+    detail: 'Serving industrial construction and civil engineering projects across Maharashtra.',
   },
 ] as const;
 
@@ -76,51 +76,51 @@ export const CORE_VALUES = [
     index: '01',
     title: 'Engineering Integrity',
     description:
-      'Every sheet profile, purlin section, and insulated panel is specified around structural accuracy, dimensional consistency, and dependable long-term behavior.',
+      'Every foundation, RCC element, and steel structure is executed around drawing accuracy, material checks, and dependable long-term strength.',
   },
   {
     index: '02',
     title: 'Transparent Execution',
     description:
-      'Clear specifications, realistic dispatch schedules, and candid technical communication ensure contractors and project owners always know what to expect.',
+      'Clear BOQ specifications, realistic construction schedules, and straightforward site reporting ensure owners always know progress status.',
   },
   {
     index: '03',
-    title: 'Material Stewardship',
+    title: 'Site Safety & Discipline',
     description:
-      'Precision cut-to-length forming minimizes off-cuts and site scrap, promoting cleaner installation workflows and efficient use of structural steel.',
+      'Structured excavation, lifting, curing, and supervision protocols promote safe, orderly construction across every active project site.',
   },
   {
     index: '04',
     title: 'Lasting Partnerships',
     description:
-      'We approach every industrial requirement as the foundation for an enduring relationship built on responsiveness, accountability, and mutual respect.',
+      'We approach every civil and industrial build as the foundation for an enduring relationship built on accountability and consistent delivery.',
   },
 ] as const;
 
 export const JOURNEY_MILESTONES = [
   {
     period: '2016',
-    title: 'Foundation & First Operations',
+    title: 'Foundation & Civil Contracting Roots',
     description:
-      'Established operations in Pune, Maharashtra with a focused mission to supply reliable, high-tensile industrial roofing sheets and structural cladding for local warehouses and workshops.',
+      'Established operations in Pune, Maharashtra with a focused commitment to dependable industrial civil works, foundations, and warehouse structures.',
   },
   {
     period: '2019',
-    title: 'Precision Roll-Forming Expansion',
+    title: 'RCC & Site Development Expansion',
     description:
-      'Expanded into automated cut-to-length roll forming (up to 14m lengths), introducing hi-rib PPGI, Galvalume profiles, and curved crimped roofing sheets to minimize on-site overlap and scrap.',
+      'Expanded site engineering capabilities across bulk earthwork, RCC footings, retaining walls, approach roads, and industrial storm-water drainage.',
   },
   {
     period: '2022',
-    title: 'Complete PEB Envelope Portfolio',
+    title: 'Integrated Structural Steel & PEB Execution',
     description:
-      'Added cold-formed structural C & Z purlins, insulated sandwich PUF wall and roof panels, aluminium ridge ventilators, metal louvers, and coordinated fastening accessories under one roof.',
+      'Connected heavy civil foundations with coordinated structural steel portal-frame erection, masonry, plastering, and complete building construction.',
   },
   {
     period: '2025 – Present',
-    title: 'Scaling Industrial Partnerships',
+    title: 'Scaling Industrial Construction Partnerships',
     description:
-      'Continuing to strengthen engineering coordination, material consistency, and dependable dispatch schedules for PEB fabricators, contractors, and industrial facilities across Maharashtra.',
+      'Continuing to strengthen site supervision, QA/QC inspection systems, and predictable milestone execution for industrial clients across Maharashtra.',
   },
 ] as const;

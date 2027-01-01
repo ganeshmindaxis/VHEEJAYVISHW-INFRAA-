@@ -211,7 +211,7 @@ export const HomePage: React.FC = () => {
     <div ref={rootRef}>
       <SeoHead
         title={`${COMPANY.legalName} | Precision Steel & PEB Infrastructure`}
-        description="VHEEJAYVISHW INFRAA PVT LTD supplies precision-engineered industrial roofing sheets, curved steel profiles, insulated PUF panels, C & Z purlins, ventilation systems, and cut-to-length roll forming."
+        description="VHEEJAYVISHW INFRAA PVT LTD executes industrial building construction, RCC & concrete foundations, site development, roads & drainage, structural steel & PEB erection, and masonry works."
         path="/"
       />
 
@@ -243,8 +243,8 @@ export const HomePage: React.FC = () => {
               >
                 <img
                   data-parallax-img
-                  src="/images/about-steel-facility.webp"
-                  alt="Modern precision steel roll-forming manufacturing facility with aligned coils"
+                  src="/images/civil-qaqc-supervision.webp"
+                  alt="Civil engineers reviewing structural drawings next to RCC columns on site"
                   className="w-full aspect-[16/9] max-h-[340px] object-cover"
                   loading="lazy"
                 />
@@ -272,22 +272,21 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-6" data-reveal>
               <SectionHeading
                 eyebrow="About Us"
-                title="Precision-engineered building envelopes built on trust and clarity."
-                description={`${COMPANY.legalName} serves the industrial infrastructure and pre-engineered building (PEB) sector with dependable steel roofing profiles, thermally efficient insulated PUF panels, cold-formed C & Z purlins, and integrated ventilation systems.`}
+                title="Industrial construction & civil engineering built on trust and clarity."
+                description={`${COMPANY.legalName} serves the industrial construction and infrastructure sector with dependable civil execution, RCC foundations, site development, structural steel erection, and masonry works.`}
               />
 
               <p className="mt-3.5 text-[14.5px] sm:text-[15px] leading-[1.66] text-[#516276]">
-                Whether supporting a logistics warehouse, manufacturing complex, or custom
-                industrial shed, we emphasize accurate profiling, clean finish consistency, and
-                schedule-conscious coordination so site teams work with fewer delays and less
-                wastage.
+                Whether building a logistics warehouse, manufacturing plant, or commercial
+                industrial facility, we emphasize accurate engineering drawings, safe site
+                supervision, and schedule-conscious coordination from excavation through handover.
               </p>
 
               <ul className="mt-5 space-y-2.5 text-[14px] text-[#1E2D40]">
                 {[
-                  'Cut-to-length roll forming tailored to exact building bay spans',
-                  'Coordinated roof sheets, wall cladding, purlins, louvers, and fasteners',
-                  'Straightforward technical support from enquiry through dispatch',
+                  'Full-scope RCC foundations, plinth beams, columns, and retaining walls',
+                  'Coordinated site grading, roads, storm drainage, and compound walls',
+                  'Clear BOQ tracking, QA/QC inspection logs, and reliable site supervision',
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <span className="mt-0.5 inline-flex w-4.5 h-4.5 items-center justify-center rounded-full bg-[#0182DE]/12 text-[#0067B8] shrink-0">
@@ -322,7 +321,7 @@ export const HomePage: React.FC = () => {
       {/* 3. WHY CHOOSE US — GSAP 3D Flip, Parallax & Magnetic Hover */}
       <WhyChooseSection />
 
-      {/* 4. ALL PRODUCT OVERVIEW */}
+      {/* 4. CONSTRUCTION & CIVIL SERVICES OVERVIEW */}
       <section
         id="products-overview"
         className="scroll-mt-[72px] py-12 sm:py-14 lg:min-h-[calc(100svh-72px)] lg:flex lg:items-center bg-[#FFFFFF] border-b border-[#D0DBE8]"
@@ -330,15 +329,15 @@ export const HomePage: React.FC = () => {
         <div className="w-full mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7" data-reveal>
             <SectionHeading
-              eyebrow="All Product Overview"
-              title="Complete roofing, cladding & structural steel range."
-              description="Six verified product lines engineered for precision fit, durability, and clean on-site assembly."
+              eyebrow="Construction & Civil Work"
+              title="Core industrial construction & civil engineering services."
+              description="Six focused capabilities spanning RCC foundations, industrial buildings, site development, structural steel erection, masonry, and QA/QC supervision."
             />
             <Link
               to="/services"
               className="inline-flex items-center gap-2 bg-[#0182DE] hover:bg-[#0067B8] text-white px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors rounded-[3px] shrink-0 self-start lg:self-auto"
             >
-              Detailed Specifications
+              View All Services
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -349,7 +348,7 @@ export const HomePage: React.FC = () => {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 will-change-transform"
             style={{ perspective: '1000px' }}
           >
-            {SERVICES.filter((p) => p.group === 'products').map((product) => (
+            {SERVICES.map((product) => (
               <Link
                 key={product.id}
                 to={`/services#${product.id}`}
@@ -419,7 +418,7 @@ export const HomePage: React.FC = () => {
               <SectionHeading
                 eyebrow="Testimonials"
                 title="Trusted voice of our project partners."
-                description="Read how contractors, fabricators, and industrial teams describe working with our products and coordination desk."
+                description="Read how project owners, consultants, and site partners describe working with our construction and civil engineering team."
               />
 
               <div className="mt-6 flex items-center gap-3">

@@ -5,11 +5,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
- * Single persistent Lenis instance synced cleanly with GSAP ScrollTrigger.
- * On route changes, simply snaps back to top and refreshes triggers without
- * tearing down Lenis or the GSAP ticker.
+ * Single persistent Lenis instance synced safely with GSAP ScrollTrigger.
+ * On route changes, snaps cleanly to top without tearing down Lenis or
+ * triggering competing ScrollTrigger.refresh() races.
  */
 export function useSmoothScroll() {
   const { pathname } = useLocation();
@@ -27,7 +28,13 @@ export function useSmoothScroll() {
     });
 
     lenisRef.current = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
+    lenis.on('scroll', () => {
+      try {
+        ScrollTrigger.update();
+      } catch {
+        // Ignore transient ScrollTrigger state during React route transitions
+      }
+    });
 
     const tick = (time: number) => {
       lenis.raf(time * 1000);
@@ -49,11 +56,5 @@ export function useSmoothScroll() {
     } else {
       window.scrollTo(0, 0);
     }
-
-    const timer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 150);
-
-    return () => window.clearTimeout(timer);
   }, [pathname]);
 }

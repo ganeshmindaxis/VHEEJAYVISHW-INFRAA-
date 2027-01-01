@@ -19,8 +19,8 @@ export const Footer: React.FC = () => {
               <BrandLogo variant="light" />
             </Link>
             <p className="text-[14px] text-[#9DB2C9] leading-relaxed max-w-sm">
-              Industrial contracting &amp; EPC, steel roofing sheets, insulated PUF panels,
-              cold-formed C &amp; Z purlins, real estate development, and equipment rental support.
+              Industrial building construction, RCC foundations, site development, roads &amp;
+              drainage, structural steel &amp; PEB erection, masonry, and civil QA/QC supervision.
             </p>
             <SocialIcons className="pt-1" />
           </div>
@@ -34,7 +34,7 @@ export const Footer: React.FC = () => {
               {[
                 { label: 'Home', to: '/' },
                 { label: 'About the Company', to: '/about' },
-                { label: 'Products & Services', to: '/services' },
+                { label: 'Services', to: '/services' },
                 { label: 'Projects / Work', to: '/projects' },
                 { label: 'Careers', to: '/careers' },
                 { label: 'Contact Us', to: '/contact' },

@@ -22,101 +22,104 @@ interface HeroSlide {
 
 const SLIDES: HeroSlide[] = [
   {
-    id: 'campus',
-    label: 'Campus & EPC',
+    id: 'construction',
+    label: 'Industrial Construction',
     eyebrow: COMPANY.legalName,
-    titleLine1: 'Building Stronger Steel Infrastructure.',
-    titleAccent: 'Precision That Lasts.',
+    titleLine1: 'Building Strong Industrial Infrastructure.',
+    titleAccent: 'Civil Excellence That Lasts.',
     highlightCopy: (
       <>
-        Engineered{' '}
-        <span className="text-[#0067B8] font-bold">PPGI &amp; Galvalume roofing sheets</span>,{' '}
-        <span className="text-[#0067B8] font-bold">insulated PUF panels</span>,{' '}
-        <span className="text-[#0067B8] font-bold">cold-formed C &amp; Z purlins</span>, and{' '}
-        <span className="text-[#0067B8] font-bold">turnkey EPC solutions</span> tailored for
-        modern industry.
+        Dependable{' '}
+        <span className="text-[#0067B8] font-bold">industrial building construction</span>,{' '}
+        <span className="text-[#0067B8] font-bold">RCC foundations</span>,{' '}
+        <span className="text-[#0067B8] font-bold">site development &amp; roads</span>, and{' '}
+        <span className="text-[#0067B8] font-bold">structural steel erection</span> across
+        Maharashtra.
       </>
     ),
-    image: '/images/hero-infrastructure-light.webp',
-    imageAlt: 'Bright sunlit modern pre-engineered steel industrial campus under a clear blue sky',
-    ctaLabel: 'Explore Products',
+    image: '/images/civil-industrial-construction.webp',
+    imageAlt: 'Modern industrial construction site and steel-framed factory under clear daylight',
+    ctaLabel: 'Explore Services',
     ctaTo: '/#products-overview',
   },
   {
-    id: 'roofing',
-    label: 'Roofing Sheets',
-    eyebrow: 'Building Envelope',
-    titleLine1: 'PPGI & Galvalume Roofing Sheets.',
-    titleAccent: 'Engineered for Every Climate.',
+    id: 'rcc',
+    label: 'RCC & Foundations',
+    eyebrow: 'Civil Engineering',
+    titleLine1: 'RCC Structures & Heavy Foundations.',
+    titleAccent: 'Engineered for Load & Stability.',
     highlightCopy: (
       <>
-        Precision-profiled{' '}
-        <span className="text-[#0067B8] font-bold">hi-rib &amp; color-coated sheets</span>{' '}
-        cut to length up to <span className="text-[#0067B8] font-bold">14 meters</span> to
-        minimize overlaps, reduce site wastage, and ensure watertight protection.
+        Precision-executed{' '}
+        <span className="text-[#0067B8] font-bold">footings, plinth beams, &amp; pedestals</span>{' '}
+        with disciplined{' '}
+        <span className="text-[#0067B8] font-bold">reinforcement checks &amp; curing control</span>{' '}
+        built for lasting structural strength.
       </>
     ),
-    image: '/images/service-roofing-sheets.webp',
-    imageAlt: 'Precision profiled PPGI and Galvalume hi-rib metal roofing sheets',
-    ctaLabel: 'View Roofing Sheets',
-    ctaTo: '/services#ppgi-galvalume-roofing',
+    image: '/images/civil-rcc-foundations.webp',
+    imageAlt: 'Reinforced concrete and steel foundation structures inside an industrial campus',
+    ctaLabel: 'View RCC Works',
+    ctaTo: '/services#rcc-concrete-foundations',
   },
   {
-    id: 'puf',
-    label: 'PUF Panels',
-    eyebrow: 'Thermal Cladding',
-    titleLine1: 'Insulated Sandwich PUF Panels.',
-    titleAccent: 'Clean Facades. Thermal Control.',
+    id: 'site-dev',
+    label: 'Site & Drainage',
+    eyebrow: 'Civil Infrastructure',
+    titleLine1: 'Site Development, Roads & Drainage.',
+    titleAccent: 'Ready for Industrial Operations.',
     highlightCopy: (
       <>
-        Rigid-core{' '}
-        <span className="text-[#0067B8] font-bold">insulated wall &amp; roof panels</span>{' '}
-        built for <span className="text-[#0067B8] font-bold">cold-chain facilities</span>,
-        clean manufacturing units, and sleek modern industrial exteriors.
+        Complete{' '}
+        <span className="text-[#0067B8] font-bold">earthwork grading, compound walls</span>,{' '}
+        <span className="text-[#0067B8] font-bold">approach roads, &amp; storm drainage</span>{' '}
+        planned around accurate levels and freight durability.
       </>
     ),
-    image: '/images/service-puf-panels.webp',
-    imageAlt: 'Modern cold-chain industrial facility clad in flush insulated sandwich PUF panels',
-    ctaLabel: 'View PUF Panels',
-    ctaTo: '/services#puf-insulated-panels',
+    image: '/images/civil-site-development.webp',
+    imageAlt: 'Completed industrial logistics facility with approach roads and site drainage',
+    ctaLabel: 'View Site Works',
+    ctaTo: '/services#site-development-drainage',
   },
   {
-    id: 'purlins',
-    label: 'C & Z Purlins',
-    eyebrow: 'Secondary Framing',
-    titleLine1: 'Cold-Formed C & Z Steel Purlins.',
+    id: 'structural',
+    label: 'PEB & Steel Erection',
+    eyebrow: 'Structural Works',
+    titleLine1: 'Structural Steel & PEB Erection.',
     titleAccent: 'Strength in Exact Alignment.',
     highlightCopy: (
       <>
-        High-tensile{' '}
-        <span className="text-[#0067B8] font-bold">galvanized C &amp; Z purlins</span> with{' '}
-        <span className="text-[#0067B8] font-bold">pre-punched bolt holes</span> designed for
-        faster, cleaner PEB portal-frame erection on site.
+        Clear-span{' '}
+        <span className="text-[#0067B8] font-bold">portal frames &amp; secondary purlins</span>{' '}
+        erected with accurate{' '}
+        <span className="text-[#0067B8] font-bold">anchor-bolt alignment &amp; safety checks</span>{' '}
+        for reliable industrial sheds.
       </>
     ),
-    image: '/images/service-purlins.webp',
-    imageAlt: 'Upward view of precision cold-formed galvanized C and Z steel purlins inside a PEB hall',
-    ctaLabel: 'View C & Z Purlins',
-    ctaTo: '/services#structural-purlins',
+    image: '/images/civil-structural-erection.webp',
+    imageAlt: 'Galvanized structural steel framing and purlins inside a modern PEB hall',
+    ctaLabel: 'View Structural Works',
+    ctaTo: '/services#structural-steel-peb-erection',
   },
   {
-    id: 'curved',
-    label: 'Curved Roofing',
-    eyebrow: 'Architectural Profiles',
-    titleLine1: 'Curved & Crimped Roofing Systems.',
-    titleAccent: 'Seamless Wide-Span Form.',
+    id: 'masonry',
+    label: 'Masonry & QA/QC',
+    eyebrow: 'Civil Finishing & Oversight',
+    titleLine1: 'Masonry, Plastering & QA/QC Control.',
+    titleAccent: 'Accountable Execution On Site.',
     highlightCopy: (
       <>
-        Uniform radius-crimped{' '}
-        <span className="text-[#0067B8] font-bold">curved steel roofing</span> ideal for{' '}
-        <span className="text-[#0067B8] font-bold">arched canopies, loading bays</span>, and
-        contemporary industrial terminal roofs.
+        Disciplined{' '}
+        <span className="text-[#0067B8] font-bold">blockwork masonry &amp; waterproofing</span>{' '}
+        supported by{' '}
+        <span className="text-[#0067B8] font-bold">daily site supervision &amp; RA billing</span>{' '}
+        for transparent project delivery.
       </>
     ),
-    image: '/images/service-curved-roofing.webp',
-    imageAlt: 'Sweeping curved crimped metal arch roof spanning a modern industrial terminal',
-    ctaLabel: 'View Curved Roofing',
-    ctaTo: '/services#curved-crimped-roofing',
+    image: '/images/civil-qaqc-supervision.webp',
+    imageAlt: 'Civil engineer inspecting structural drawings and specifications on site',
+    ctaLabel: 'View QA/QC Scope',
+    ctaTo: '/services#planning-qaqc-supervision',
   },
 ];
 

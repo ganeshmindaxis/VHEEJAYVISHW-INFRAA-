@@ -11,37 +11,37 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'test-01',
     quote:
-      'Consistent hi-rib profile geometry and custom cut-to-length sheets made rooftop alignment noticeably faster across our warehouse bays, with minimal on-site scrap.',
-    author: 'Industrial Project Contractor',
-    role: 'Site Execution Lead',
+      'Disciplined foundation layout, timely RCC concreting, and clean site supervision kept our multi-bay warehouse construction steadily on schedule.',
+    author: 'Industrial Project Owner',
+    role: 'Operations Lead',
     company: 'Warehousing & Logistics Sector',
-    projectType: 'Industrial Roofing',
+    projectType: 'Industrial Construction',
   },
   {
     id: 'test-02',
     quote:
-      'Clean finish consistency on the insulated PUF panels and clear coordination from quotation through delivery helped keep our facility enclosure schedule on track.',
-    author: 'Facility Operations Team',
-    role: 'Project Engineering Desk',
+      'Accurate reinforcement checks, concrete testing records, and transparent measurement logs made civil QA/QC and billing coordination straightforward throughout the build.',
+    author: 'Project Consultant',
+    role: 'Structural Engineering Desk',
     company: 'Manufacturing Sector',
-    projectType: 'Insulated PUF Panels',
+    projectType: 'Civil & RCC Works',
   },
   {
     id: 'test-03',
     quote:
-      'Pre-punched cold-formed C & Z purlins arrived cleanly bundled and aligned smoothly with our primary steel framing, reducing field adjustment time during erection.',
+      'Anchor-bolt alignment matched our steel portal frames cleanly, allowing structural erection and bay enclosure to move ahead smoothly with minimal rework.',
     author: 'PEB Fabrication Partner',
     role: 'Structural Erection Lead',
     company: 'Industrial Construction Sector',
-    projectType: 'Structural C & Z Purlins',
+    projectType: 'Structural & PEB Erection',
   },
   {
     id: 'test-04',
     quote:
-      'Responsive communication from the sales and technical team made coordinating curved sheets, ridge ventilators, and flashing trims straightforward from start to finish.',
-    author: 'Procurement Lead',
-    role: 'Materials Coordinator',
+      'Responsive site engineers handled our earthwork grading, retaining walls, boundary construction, and storm-water drains with consistent workmanship.',
+    author: 'Facility Manager',
+    role: 'Infrastructure Coordinator',
     company: 'Commercial Infrastructure Sector',
-    projectType: 'Ventilation & Roofing',
+    projectType: 'Site Development',
   },
 ];

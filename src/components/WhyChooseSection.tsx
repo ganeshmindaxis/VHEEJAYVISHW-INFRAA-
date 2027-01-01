@@ -21,37 +21,37 @@ const WHY_CHOOSE_ITEMS = [
     icon: ShieldCheck,
     title: 'Commitment to Quality',
     description:
-      'Consistent dimensional checks across coated roofing profiles, insulated panels, and secondary C & Z purlins prior to dispatch.',
+      'Consistent dimensional, reinforcement, and concrete cube testing checks across foundations, RCC structures, and structural framing.',
   },
   {
     icon: Compass,
-    title: 'Precision Roll Forming',
+    title: 'Civil Engineering Precision',
     description:
-      'Computerized cut-to-length conversion up to 14 meters reduces excess overlaps, field cutting, and unnecessary material waste.',
+      'Accurate surveying, level control, shuttering alignment, and anchor-bolt placement reduce rework and keep site execution dependable.',
   },
   {
     icon: Layers,
-    title: 'Complete Envelope Scope',
+    title: 'Complete Construction Scope',
     description:
-      'Roofing sheets, curved profiles, PUF panels, purlins, ventilators, flashings, and self-drilling fasteners coordinated under one roof.',
+      'Earthwork, foundations, RCC superstructures, masonry, plastering, roads, drainage, and PEB erection coordinated under one team.',
   },
   {
     icon: Clock,
-    title: 'Reliable Dispatch Planning',
+    title: 'Schedule-Conscious Delivery',
     description:
-      'Transparent lead times and protective bundling help contractors keep industrial erection schedules steady and predictable.',
+      'Clear milestone planning, realistic construction schedules, and active contractor coordination keep industrial builds moving steadily.',
   },
   {
     icon: Lightbulb,
-    title: 'Practical Engineering Focus',
+    title: 'Practical Site Supervision',
     description:
-      'Clear technical guidance tailored around span requirements, drainage geometry, airflow balance, and long-term weather resilience.',
+      'Dedicated field engineers overseeing safety compliance, material verification, curing discipline, and daily progress documentation.',
   },
   {
     icon: Handshake,
-    title: 'Customer-First Relationships',
+    title: 'Transparent Partnerships',
     description:
-      'Responsive enquiry handling and straightforward communication aimed at building lasting trust with fabricators and project owners.',
+      'Straightforward BOQ tracking, candid site communication, and accountable execution built for long-term client relationships.',
   },
 ];
 

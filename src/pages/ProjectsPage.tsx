@@ -129,7 +129,7 @@ export const ProjectsPage: React.FC = () => {
     <div className="pt-[66px] sm:pt-[72px]">
       <SeoHead
         title="Current & Completed Projects"
-        description="Explore current (ongoing) and completed projects by VHEEJAYVISHW INFRAA PVT LTD across industrial roofing, insulated PUF envelopes, curved steel systems, and structural framing."
+        description="Explore ongoing and completed projects by VHEEJAYVISHW INFRAA PVT LTD across industrial construction, civil & RCC works, structural steel & PEB erection, and site development."
         path="/projects"
       />
 
@@ -141,9 +141,9 @@ export const ProjectsPage: React.FC = () => {
         ]}
         eyebrow="Project Portfolio"
         title="Current & completed industrial projects."
-        description="Browse ongoing executions and completed building-envelope case studies across industrial roofing, insulation, framing, and curved systems."
-        image="/images/project-logistics-hub.webp"
-        imageAlt="Modern multi-bay industrial logistics hub with steel roofing and cladding"
+        description="Browse ongoing executions and completed projects across industrial construction, RCC & civil works, structural steel erection, and site development."
+        image="/images/civil-site-development.webp"
+        imageAlt="Industrial site development, approach road compaction, and drainage construction"
       />
 
       {/* Filter & Status Bar */}

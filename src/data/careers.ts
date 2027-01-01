@@ -14,90 +14,90 @@ export const CULTURE_PILLARS = [
   {
     title: 'Merit-Driven Growth',
     description:
-      'Opportunities to take ownership and advance based on practical engineering discipline, accountability, and consistent contribution.',
+      'Opportunities to take ownership and advance based on practical civil engineering discipline, accountability, and consistent site performance.',
   },
   {
-    title: 'Hands-On Learning',
+    title: 'Hands-On Site Learning',
     description:
-      'Work directly across industrial roofing systems, PEB structures, civil execution, and live project coordination.',
+      'Work directly across RCC foundations, structural steel erection, civil site execution, and live industrial construction coordination.',
   },
   {
     title: 'Respectful Teamwork',
     description:
-      'A straightforward workplace that values clear communication between office engineering teams, sales, and site crews.',
+      'A straightforward workplace that values clear communication between project engineers, planning teams, and field construction crews.',
   },
   {
-    title: 'Long-Term Balance',
+    title: 'Safety & Balance',
     description:
-      'We focus on steady, sustainable performance that supports both professional ambition and personal well-being.',
+      'We focus on safe, steady construction execution that supports both long-term career growth and personal well-being.',
   },
 ] as const;
 
 export const JOB_OPENINGS: JobOpening[] = [
   {
-    id: 'site-engineer-peb',
-    title: 'Site Engineer — Industrial & PEB',
+    id: 'site-engineer-civil',
+    title: 'Site Engineer — Civil & Industrial Construction',
     department: 'Site Execution',
     location: 'Pune & Maharashtra Sites',
     type: 'Full-Time',
     experience: '2+ Years Experience',
     summary:
-      'Coordinate on-site civil works, PEB erection sequencing, roofing sheet installation, quality checks, and daily contractor reporting.',
+      'Lead daily on-site civil works including excavation, RCC foundations, reinforcement checks, masonry, structural erection, and contractor coordination.',
     qualifications: [
       'Diploma or B.E./B.Tech in Civil Engineering',
-      'Minimum 2 years of experience on industrial or commercial construction sites',
-      'Strong proficiency in MS Excel, AutoCAD, and reading structural drawings',
+      'Minimum 2 years of experience on industrial or commercial civil construction sites',
+      'Strong command of AutoCAD, MS Excel, and reading structural drawings',
       'Clear communication in English, Hindi, and Marathi',
     ],
-    skills: ['Site Supervision', 'AutoCAD', 'MS Excel', 'PEB Erection', 'QA/QC Checks'],
+    skills: ['RCC Works', 'Site Supervision', 'AutoCAD', 'Bar Bending Schedule', 'QA/QC Checks'],
   },
   {
-    id: 'sales-marketing-executive',
-    title: 'Sales & Marketing Executive',
-    department: 'Sales & Growth',
+    id: 'civil-qaqc-billing-engineer',
+    title: 'Civil QA/QC & Billing Engineer',
+    department: 'Quality & Billing',
     location: 'Pune, Maharashtra',
     type: 'Full-Time',
     experience: '2–5 Years Experience',
     summary:
-      'Build relationships with PEB contractors, industrial fabricators, architects, and corporate buyers across roofing, panels, and EPC enquiries.',
+      'Manage quality inspection checklists, concrete cube and material testing records, quantity take-offs, and client/subcontractor running bills.',
     qualifications: [
-      'Graduate or MBA (Marketing) preferred',
-      'Experience in industrial steel, roofing, building materials, or construction B2B sales',
-      'Computer literacy with CRM / quotation tracking discipline',
-      'Strong presentation and negotiation skills in Marathi, Hindi, and English',
+      'Diploma or B.E./B.Tech in Civil Engineering',
+      'Prior experience in civil quantity surveying, BOQ reconciliation, and RA billing',
+      'Familiarity with IS codes, site QA/QC documentation, and MS Excel',
+      'High attention to measurement accuracy and schedule tracking',
     ],
-    skills: ['B2B Sales', 'Lead Generation', 'Client Relations', 'Market Research', 'Negotiation'],
+    skills: ['RA Billing', 'BOQ & Estimation', 'QA/QC Inspection', 'MS Excel', 'IS Codes'],
   },
   {
-    id: 'autocad-detailing-engineer',
+    id: 'autocad-structural-engineer',
     title: 'AutoCAD & Structural Detailing Engineer',
     department: 'Engineering',
     location: 'Uruli Devachi, Pune',
     type: 'Full-Time',
     experience: '1–4 Years Experience',
     summary:
-      'Prepare roof layout plans, cut-to-length sheet schedules, purlin punching details, and flashing drawings supporting fabrication and site supply.',
+      'Prepare civil general arrangement drawings, foundation layouts, structural steel connection details, and accurate quantity schedules for active sites.',
     qualifications: [
-      'Diploma or Degree in Civil / Mechanical Engineering',
+      'Diploma or Degree in Civil / Structural Engineering',
       'Hands-on command of AutoCAD (2D/3D) and bill-of-quantities estimation',
-      'Attention to dimensional tolerances and material optimization',
+      'Attention to dimensional tolerances and structural drawing coordination',
     ],
-    skills: ['AutoCAD', 'Roof Layouts', 'BOQ Preparation', 'Purlin Detailing', 'Estimation'],
+    skills: ['AutoCAD', 'Foundation Layouts', 'Structural Drawings', 'BOQ Preparation', 'Detailing'],
   },
   {
-    id: 'production-roll-forming-supervisor',
-    title: 'Production & Roll-Forming Supervisor',
-    department: 'Manufacturing',
-    location: 'Uruli Devachi, Pune',
+    id: 'project-coordinator-civil',
+    title: 'Project Coordinator — Civil & PEB Execution',
+    department: 'Project Management',
+    location: 'Pune & Regional Sites',
     type: 'Full-Time',
     experience: '3+ Years Experience',
     summary:
-      'Oversee daily coil handling, CNC roll-forming schedules, dimensional inspection, packaging protection, and safe dispatch loading.',
+      'Coordinate multi-site construction schedules, material logistics, manpower planning, safety compliance, and progress reporting to management.',
     qualifications: [
-      'ITI / Diploma in Mechanical or Industrial Engineering',
-      'Prior supervisory experience in sheet-metal or roll-forming manufacturing',
-      'Strong focus on workplace safety, preventive checks, and shift coordination',
+      'B.E./B.Tech in Civil Engineering or equivalent construction qualification',
+      'Minimum 3 years coordinating industrial civil or PEB construction projects',
+      'Strong focus on workplace safety, timeline discipline, and stakeholder reporting',
     ],
-    skills: ['Roll Forming', 'Quality Inspection', 'Production Planning', 'Safety Compliance'],
+    skills: ['Project Planning', 'Site Coordination', 'Safety Compliance', 'Progress Reporting'],
   },
 ];

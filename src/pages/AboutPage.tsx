@@ -89,10 +89,10 @@ export const AboutPage: React.FC = () => {
           { label: 'About the Company' },
         ]}
         eyebrow={`About ${COMPANY.legalName}`}
-        title="Precision steel infrastructure guided by integrity and craft."
-        description="Focused on industrial roofing sheets, insulated panels, structural secondary framing, and coordinated building-envelope solutions designed for dependable long-term use."
-        image="/images/about-steel-facility.webp"
-        imageAlt="Clean modern industrial facility for precision steel roll forming"
+        title="Industrial construction & civil engineering guided by integrity."
+        description="Focused on RCC foundations, factory buildings, site development, structural steel erection, masonry, and accountable site supervision built for lasting durability."
+        image="/images/civil-industrial-construction.webp"
+        imageAlt="Active industrial construction and civil engineering site"
       />
 
       {/* Company Overview */}
@@ -103,16 +103,16 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-6 space-y-4" data-reveal>
               <div className="img-zoom-wrap rounded-[4px] border border-[#D0DBE8] overflow-hidden bg-[#E8EEF6] shadow-[0_22px_44px_-24px_rgba(10,22,38,0.18)]">
                 <img
-                  src="/images/vertical-industrial-epc.webp"
-                  alt="Modern steel-framed industrial facility built for precision operations"
+                  src="/images/civil-qaqc-supervision.webp"
+                  alt="Civil engineers inspecting structural drawings and surveying setup on site"
                   className="w-full aspect-[16/10] max-h-[380px] object-cover"
                   loading="lazy"
                 />
               </div>
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { label: 'Domain', value: 'Steel & EPC' },
-                  { label: 'Roll Forming', value: 'Up to 14m' },
+                  { label: 'Domain', value: 'Civil & EPC' },
+                  { label: 'Core Work', value: 'RCC & PEB' },
                   { label: 'Location', value: 'Pune, India' },
                 ].map((item) => (
                   <div
@@ -145,17 +145,16 @@ export const AboutPage: React.FC = () => {
               <div className="mt-5 space-y-4 text-[15px] sm:text-[15.5px] leading-[1.74] text-[#1E2D40]">
                 <p>
                   <strong className="font-semibold text-[#0A1626]">{COMPANY.legalName}</strong>{' '}
-                  serves the industrial construction and pre-engineered building (PEB) ecosystem
-                  with core building-envelope components—spanning PPGI and Galvalume roofing
-                  sheets, curved and crimped profiles, insulated sandwich PUF panels, cold-formed
-                  C &amp; Z purlins, industrial ventilation accessories, and custom cut-to-length
-                  roll-forming services.
+                  serves the industrial construction and civil engineering sector with core site
+                  execution—spanning factory and warehouse construction, RCC foundations, plinth
+                  beams, retaining walls, earthwork grading, internal roads, storm-water drainage,
+                  structural steel &amp; PEB erection, and masonry works.
                 </p>
                 <p>
-                  Industrial spaces depend on envelopes that withstand intense weather, streamline
-                  thermal comfort, and assemble predictably on site. Our work centers on bringing
-                  together accurate manufacturing, clear product communication, and reliable
-                  dispatch coordination so every structure rests on well-specified steel.
+                  Durable industrial facilities depend on accurate drawings, strong foundations,
+                  and disciplined supervision. Our work centers on bringing together practical
+                  civil engineering, transparent BOQ tracking, and safety-first execution across
+                  every project stage.
                 </p>
               </div>
             </div>
@@ -226,7 +225,7 @@ export const AboutPage: React.FC = () => {
               align="center"
               eyebrow="Our Journey"
               title="Milestones built on steady engineering progress."
-              description="How our capabilities evolved across industrial roofing, roll forming, insulated cladding, and structural steel."
+              description="How our capabilities evolved across industrial civil works, RCC structures, site development, and PEB erection."
             />
           </div>
 
@@ -336,10 +335,10 @@ export const AboutPage: React.FC = () => {
                   Measured at every stage of conversion.
                 </h2>
                 <p className="mt-4 text-[15.5px] leading-[1.75] text-[#516276]">
-                  Consistent steel performance begins with careful coil handling, calibrated
-                  roll-forming geometry, clean shearing, and protective bundling prior to
-                  dispatch. Our workflow prioritizes verifiable dimensional accuracy before
-                  materials leave for site.
+                  Consistent construction quality begins with accurate surveying, clean
+                  excavation, verified reinforcement tying, proper shuttering alignment, concrete
+                  testing, and disciplined curing. Our site workflow prioritizes verifiable
+                  structural checks at every stage from foundation to handover.
                 </p>
               </div>
 

@@ -126,12 +126,12 @@ export const VerticalPage: React.FC = () => {
                   Enquire About {vertical.shortTitle}
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
-                {vertical.slug === 'steel-peb' && (
+                {vertical.slug === 'civil-structural' && (
                   <Link
                     to="/services"
                     className="inline-flex items-center gap-2 text-[12.5px] font-medium uppercase tracking-[0.06em] text-[#0067B8] hover:text-[#0A1626] link-underline"
                   >
-                    Detailed Product Specs
+                    Detailed Civil &amp; Structural Scope
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 )}

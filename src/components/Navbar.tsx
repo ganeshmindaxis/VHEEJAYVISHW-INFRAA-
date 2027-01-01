@@ -2,12 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BrandLogo } from './BrandLogo';
 import { COMPANY } from '../data/company';
 import { VERTICALS } from '../data/verticals';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export const Navbar: React.FC = () => {
   const { pathname } = useLocation();
@@ -33,22 +30,20 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     const bar = progressRef.current;
     if (!bar) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
 
-    const anim = gsap.to(bar, {
-      scaleX: 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: document.documentElement,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.25,
-      },
-    });
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      bar.style.transform = `scaleX(${progress})`;
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
     return () => {
-      anim.scrollTrigger?.kill();
-      anim.kill();
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
     };
   }, [pathname]);
 
@@ -193,7 +188,7 @@ export const Navbar: React.FC = () => {
             <NavLink to="/services" className={navLinkClass}>
               {({ isActive }) => (
                 <>
-                  Products &amp; Services
+                  Services
                   {isActive && (
                     <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#0182DE] rounded-full" />
                   )}
@@ -335,7 +330,7 @@ export const Navbar: React.FC = () => {
             </div>
 
             {[
-              { label: 'Products & Services', to: '/services', num: '04' },
+              { label: 'Services', to: '/services', num: '04' },
               { label: 'Projects', to: '/projects', num: '05' },
               { label: 'Careers', to: '/careers', num: '06' },
               { label: 'Contact', to: '/contact', num: '07' },

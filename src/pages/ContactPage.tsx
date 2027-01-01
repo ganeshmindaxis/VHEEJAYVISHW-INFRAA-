@@ -111,7 +111,7 @@ export const ContactPage: React.FC = () => {
     <div ref={rootRef} className="pt-[66px] sm:pt-[72px]">
       <SeoHead
         title="Contact Us"
-        description="Contact VHEEJAYVISHW INFRAA PVT LTD for industrial roofing sheets, insulated PUF panels, C & Z purlins, ventilation systems, and custom roll-forming enquiries."
+        description="Contact VHEEJAYVISHW INFRAA PVT LTD for industrial building construction, RCC foundations, site development, structural steel & PEB erection, and civil engineering enquiries."
         path="/contact"
       />
 
@@ -122,10 +122,10 @@ export const ContactPage: React.FC = () => {
           { label: 'Contact Us' },
         ]}
         eyebrow="Contact & Enquiries"
-        title="Speak with our engineering & sales desk."
-        description="Share your roofing schedule, panel requirements, EPC scope, or project questions and our team will respond with clear guidance."
-        image="/images/quality-engineering.webp"
-        imageAlt="Engineer reviewing precision steel profile samples and technical drawings"
+        title="Speak with our civil & construction desk."
+        description="Share your site requirements, drawings, BOQ, or construction timeline and our engineering team will respond with clear guidance."
+        image="/images/civil-masonry-plastering.webp"
+        imageAlt="Civil engineers inspecting masonry and construction alignment on site"
       />
 
       {/* Main Grid: Info + Form */}
@@ -359,7 +359,7 @@ export const ContactPage: React.FC = () => {
                         type="text"
                         value={form.subject}
                         onChange={handleChange}
-                        placeholder="Roofing Sheets / PUF Panels / Purlins"
+                        placeholder="Industrial Construction / RCC / Civil Works"
                         aria-invalid={Boolean(errors.subject)}
                         className={inputBase(Boolean(errors.subject))}
                       />
