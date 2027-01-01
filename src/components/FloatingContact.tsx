@@ -38,7 +38,7 @@ export const FloatingContact: React.FC = () => {
       label: 'Call Now',
       href: COMPANY.phones[0].href,
       external: false,
-      circleBg: 'bg-[#F47B20] hover:bg-[#E06810] text-white',
+      circleBg: 'bg-[#0182DE] hover:bg-[#0067B8] text-white',
       icon: <PhoneSolidIcon className="w-[21px] h-[21px]" />,
     },
     {
