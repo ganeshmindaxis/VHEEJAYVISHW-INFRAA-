@@ -124,8 +124,8 @@ export const ContactPage: React.FC = () => {
         eyebrow="Contact & Enquiries"
         title="Speak with our civil & construction desk."
         description="Share your site requirements, drawings, BOQ, or construction timeline and our engineering team will respond with clear guidance."
-        image="/images/civil-masonry-plastering.webp"
-        imageAlt="Civil engineers inspecting masonry and construction alignment on site"
+        image="/images/hero-fresh-campus.webp"
+        imageAlt="Corporate and industrial engineering campus under bright morning daylight"
       />
 
       {/* Main Grid: Info + Form */}

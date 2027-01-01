@@ -142,8 +142,10 @@ export const ProjectsPage: React.FC = () => {
         eyebrow="Project Portfolio"
         title="Current & completed industrial projects."
         description="Browse ongoing executions and completed projects across industrial construction, RCC & civil works, heavy steel fabrication, PEB erection, and site development."
-        image="/images/civil-site-development.webp"
-        imageAlt="Industrial site development, approach road compaction, and drainage construction"
+        image="/images/hero-projects-banner.webp"
+        imageAlt="Engineer reviewing architectural floor plans beside a tablet and scale building model at a studio desk"
+        imageClassName="object-[50%_42%]"
+        overlayClassName="bg-gradient-to-b from-[#081C33]/48 via-[#081C33]/42 to-[#081C33]/56"
       />
 
       {/* Filter & Status Bar */}

@@ -36,8 +36,8 @@ export const VERTICALS: VerticalSection[] = [
     title: 'End-to-end industrial construction & civil EPC execution.',
     subtitle:
       'From factory buildings and warehouses to turnkey structural execution, site planning, QA/QC supervision, and safe project handover.',
-    heroImage: '/images/civil-industrial-construction.webp',
-    heroImageAlt: 'Modern industrial construction site and steel-framed factory under clear daylight',
+    heroImage: '/images/hero-industrial-banner.webp',
+    heroImageAlt: 'Two tower cranes and rising multi-storey RCC structure silhouetted against a golden sunset skyline',
     overviewTitle: 'Built for demanding industrial construction.',
     overviewCopy: [
       'VHEEJAYVISHW INFRAA PVT LTD delivers structured industrial construction and civil EPC execution tailored to factory buildings, manufacturing plants, logistics warehouses, workshops, and commercial structures.',
@@ -107,8 +107,8 @@ export const VERTICALS: VerticalSection[] = [
     title: 'Precision RCC works, foundations, site development & structural engineering.',
     subtitle:
       'Reliable civil construction covering concrete foundations, RCC columns and beams, retaining walls, compound boundaries, site grading, and drainage infrastructure.',
-    heroImage: '/images/civil-rcc-foundations.webp',
-    heroImageAlt: 'Industrial building showcasing structured civil and steel construction',
+    heroImage: '/images/hero-fresh-campus.webp',
+    heroImageAlt: 'Modern white-and-blue corporate and industrial engineering campus in Pune',
     overviewTitle: 'Strong civil foundations engineered for long-term durability.',
     overviewCopy: [
       'Every dependable industrial or commercial building starts with accurate civil and structural execution. Our Civil & Structural Works vertical focuses strictly on core site engineering—from excavation and foundation concrete to RCC superstructures and perimeter infrastructure.',

@@ -42,11 +42,13 @@ export const ServicesPage: React.FC = () => {
           { label: 'Home', to: '/' },
           { label: 'Services' },
         ]}
-        eyebrow="Construction & Civil Works"
+        eyebrow="Industrial Contracting & Civil EPC"
         title="Focused industrial construction and civil engineering services."
         description="Explore our core construction capabilities across RCC foundations, site development, industrial buildings, structural steel erection, masonry, and QA/QC supervision."
-        image="/images/civil-structural-erection.webp"
-        imageAlt="Wide-span pre-engineered steel and civil foundation construction in progress"
+        image="/images/hero-services-epc.webp"
+        imageAlt="Silhouetted civil engineer in a safety helmet holding structural blueprints between high-rise towers and a tower crane at sunrise"
+        imageClassName="object-[50%_32%]"
+        overlayClassName="bg-gradient-to-b from-[#081C33]/36 via-[#081C33]/26 to-[#081C33]/44"
       />
 
       {/* Filter Bar */}

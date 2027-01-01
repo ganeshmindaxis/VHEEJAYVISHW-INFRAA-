@@ -217,10 +217,12 @@ export const CareersPage: React.FC = () => {
           { label: 'Careers' },
         ]}
         eyebrow="Careers"
-        title="Grow your career with Vheejayvishw Infraa."
+        title="Come Work With Us"
         description="Build lasting civil and industrial construction projects in a safety-first, merit-based workplace focused on practical site growth and teamwork."
-        image="/images/civil-qaqc-supervision.webp"
-        imageAlt="Civil engineers reviewing structural drawings on an active construction site"
+        image="/images/hero-careers-team.webp"
+        imageAlt="Two civil engineers collaborating over structural CAD drawings at a studio workstation under a white desk lamp"
+        imageClassName="object-[50%_22%]"
+        overlayClassName="bg-gradient-to-b from-[#0A0F17]/42 via-[#0A0F17]/30 to-[#0A0F17]/48"
       />
 
       {/* Work Culture Intro + Compact 4-Column Strip */}

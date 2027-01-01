@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { COMPANY } from '../data/company';
+import { HeroBrandPoster } from './HeroBrandPoster';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,108 +19,122 @@ interface HeroSlide {
   imageAlt: string;
   ctaLabel: string;
   ctaTo: string;
+  variant?: 'photo' | 'poster';
 }
 
 const SLIDES: HeroSlide[] = [
   {
-    id: 'construction',
-    label: 'Industrial Construction',
+    id: 'brand-poster',
+    variant: 'poster',
+    label: 'Vheejayvishw Infraa',
     eyebrow: COMPANY.legalName,
-    titleLine1: 'Building Strong Industrial Infrastructure.',
+    titleLine1: 'Blueprint Design',
+    titleAccent: 'Built Reality',
+    highlightCopy: (
+      <>Industrial Construction · RCC &amp; Civil Works · Heavy Steel Fabrication</>
+    ),
+    image: '/images/hero-fresh-campus.webp',
+    imageAlt: 'Vheejayvishw Infraa Pvt Ltd — Civil and Industrial Construction',
+    ctaLabel: 'Explore Projects',
+    ctaTo: '/projects',
+  },
+  {
+    id: 'campus',
+    label: 'Corporate & Industrial',
+    eyebrow: COMPANY.legalName,
+    titleLine1: 'Building Strong Infrastructure.',
     titleAccent: 'Civil Excellence That Lasts.',
     highlightCopy: (
       <>
         Dependable{' '}
-        <span className="text-[#0067B8] font-bold">industrial building construction</span>,{' '}
-        <span className="text-[#0067B8] font-bold">RCC foundations</span>,{' '}
-        <span className="text-[#0067B8] font-bold">site development &amp; roads</span>, and{' '}
-        <span className="text-[#0067B8] font-bold">structural steel erection</span> across
+        <span className="text-[#F3C46B] font-bold">industrial building construction</span>,{' '}
+        <span className="text-[#F3C46B] font-bold">RCC foundations</span>,{' '}
+        <span className="text-[#F3C46B] font-bold">heavy steel fabrication</span>, and{' '}
+        <span className="text-[#F3C46B] font-bold">turnkey civil engineering</span> across
         Maharashtra.
       </>
     ),
-    image: '/images/civil-industrial-construction.webp',
-    imageAlt: 'Modern industrial construction site and steel-framed factory under clear daylight',
+    image: '/images/hero-fresh-campus.webp',
+    imageAlt: 'Bright morning architectural view of a modern white-and-blue corporate and engineering campus in Pune',
     ctaLabel: 'Explore Services',
     ctaTo: '/#products-overview',
   },
   {
-    id: 'rcc',
-    label: 'RCC & Foundations',
-    eyebrow: 'Civil Engineering',
-    titleLine1: 'RCC Structures & Heavy Foundations.',
-    titleAccent: 'Engineered for Load & Stability.',
+    id: 'towers',
+    label: 'Commercial & Towers',
+    eyebrow: 'Multi-Storey RCC Works',
+    titleLine1: 'Residential & Commercial Towers.',
+    titleAccent: 'Built With Structural Precision.',
     highlightCopy: (
       <>
-        Precision-executed{' '}
-        <span className="text-[#0067B8] font-bold">footings, plinth beams, &amp; pedestals</span>{' '}
-        with disciplined{' '}
-        <span className="text-[#0067B8] font-bold">reinforcement checks &amp; curing control</span>{' '}
-        built for lasting structural strength.
+        Engineered{' '}
+        <span className="text-[#F3C46B] font-bold">multi-storey RCC superstructures</span>,{' '}
+        <span className="text-[#F3C46B] font-bold">commercial podiums</span>, and disciplined{' '}
+        <span className="text-[#F3C46B] font-bold">masonry &amp; finishing works</span>.
       </>
     ),
-    image: '/images/civil-rcc-foundations.webp',
-    imageAlt: 'Reinforced concrete and steel foundation structures inside an industrial campus',
-    ctaLabel: 'View RCC Works',
-    ctaTo: '/services#rcc-concrete-foundations',
+    image: '/images/hero-fresh-towers.webp',
+    imageAlt: 'Modern twin multi-storey residential and commercial towers in Pune under clear daylight',
+    ctaLabel: 'View Projects',
+    ctaTo: '/projects',
   },
   {
-    id: 'site-dev',
-    label: 'Site & Drainage',
-    eyebrow: 'Civil Infrastructure',
-    titleLine1: 'Site Development, Roads & Drainage.',
-    titleAccent: 'Ready for Industrial Operations.',
+    id: 'factory',
+    label: 'Industrial Factories',
+    eyebrow: 'Turnkey Industrial EPC',
+    titleLine1: 'Factories, Plants & Warehouses.',
+    titleAccent: 'Delivered Ready for Operations.',
     highlightCopy: (
       <>
         Complete{' '}
-        <span className="text-[#0067B8] font-bold">earthwork grading, compound walls</span>,{' '}
-        <span className="text-[#0067B8] font-bold">approach roads, &amp; storm drainage</span>{' '}
-        planned around accurate levels and freight durability.
+        <span className="text-[#F3C46B] font-bold">industrial plants &amp; warehouses</span>,{' '}
+        <span className="text-[#F3C46B] font-bold">concrete approach roads</span>, and{' '}
+        <span className="text-[#F3C46B] font-bold">site drainage &amp; compound walls</span>.
       </>
     ),
-    image: '/images/civil-site-development.webp',
-    imageAlt: 'Completed industrial logistics facility with approach roads and site drainage',
-    ctaLabel: 'View Site Works',
-    ctaTo: '/services#site-development-drainage',
+    image: '/images/hero-fresh-factory.webp',
+    imageAlt: 'Spotless completed wide-span white-and-blue PEB factory complex under bright daylight',
+    ctaLabel: 'Explore Industrial',
+    ctaTo: '/verticals/industrial',
   },
   {
-    id: 'structural',
-    label: 'PEB & Steel Erection',
-    eyebrow: 'Structural Works',
-    titleLine1: 'Structural Steel & PEB Erection.',
-    titleAccent: 'Strength in Exact Alignment.',
+    id: 'construction',
+    label: 'Civil Construction',
+    eyebrow: 'Active Site Execution',
+    titleLine1: 'Foundations & Civil Engineering.',
+    titleAccent: 'Strength From the Ground Up.',
     highlightCopy: (
       <>
-        Clear-span{' '}
-        <span className="text-[#0067B8] font-bold">portal frames &amp; secondary purlins</span>{' '}
-        erected with accurate{' '}
-        <span className="text-[#0067B8] font-bold">anchor-bolt alignment &amp; safety checks</span>{' '}
-        for reliable industrial sheds.
+        Accurate{' '}
+        <span className="text-[#F3C46B] font-bold">RCC plinths, columns &amp; footings</span>{' '}
+        backed by strict{' '}
+        <span className="text-[#F3C46B] font-bold">QA/QC checks &amp; site supervision</span>{' '}
+        on every active build.
       </>
     ),
-    image: '/images/civil-structural-erection.webp',
-    imageAlt: 'Galvanized structural steel framing and purlins inside a modern PEB hall',
-    ctaLabel: 'View Structural Works',
+    image: '/images/hero-fresh-construction.webp',
+    imageAlt: 'Bright daytime view of rising RCC columns and steel portal frames under active construction',
+    ctaLabel: 'View Civil Works',
+    ctaTo: '/services#rcc-concrete-foundations',
+  },
+  {
+    id: 'fabrication',
+    label: 'Steel Fabrication',
+    eyebrow: 'Heavy Steel & PEB Bays',
+    titleLine1: 'Heavy Steel Fabrication & PEB.',
+    titleAccent: 'Wide Spans. Exact Alignment.',
+    highlightCopy: (
+      <>
+        Precision{' '}
+        <span className="text-[#F3C46B] font-bold">portal frames, crane gantry beams</span>, and{' '}
+        <span className="text-[#F3C46B] font-bold">clear-span industrial sheds</span> engineered
+        for durability and safety.
+      </>
+    ),
+    image: '/images/hero-fresh-fabrication.webp',
+    imageAlt: 'Daylight interior of a massive completed heavy structural steel fabrication hall with skylight rafters',
+    ctaLabel: 'View Fabrication',
     ctaTo: '/services#structural-steel-peb-erection',
-  },
-  {
-    id: 'masonry',
-    label: 'Masonry & QA/QC',
-    eyebrow: 'Civil Finishing & Oversight',
-    titleLine1: 'Masonry, Plastering & QA/QC Control.',
-    titleAccent: 'Accountable Execution On Site.',
-    highlightCopy: (
-      <>
-        Disciplined{' '}
-        <span className="text-[#0067B8] font-bold">blockwork masonry &amp; waterproofing</span>{' '}
-        supported by{' '}
-        <span className="text-[#0067B8] font-bold">daily site supervision &amp; RA billing</span>{' '}
-        for transparent project delivery.
-      </>
-    ),
-    image: '/images/civil-qaqc-supervision.webp',
-    imageAlt: 'Civil engineer inspecting structural drawings and specifications on site',
-    ctaLabel: 'View QA/QC Scope',
-    ctaTo: '/services#planning-qaqc-supervision',
   },
 ];
 
@@ -193,13 +208,67 @@ export const HeroSlider: React.FC = () => {
       );
     }
 
-    if (activeImg) {
+    if (activeImg && SLIDES[activeIndex].variant !== 'poster') {
       gsap.killTweensOf(activeImg);
       gsap.fromTo(
         activeImg,
         { scale: 1.12, xPercent: 1.5 },
         { scale: 1.0, xPercent: 0, duration: AUTO_DELAY_MS / 1000 + 0.6, ease: 'power1.out' }
       );
+    }
+
+    // Custom opposing entrance choreography for Slide 1 Brand Poster
+    if (SLIDES[activeIndex].variant === 'poster' && activeLayer) {
+      const pLeft = activeLayer.querySelector('[data-poster-left]');
+      const pRight = activeLayer.querySelector('[data-poster-right]');
+      const pCrest = activeLayer.querySelector('[data-poster-crest]');
+      const pTagL = activeLayer.querySelector('[data-poster-tag-left]');
+      const pTo = activeLayer.querySelector('[data-poster-to]');
+      const pTagR = activeLayer.querySelector('[data-poster-tag-right]');
+      const pSub = activeLayer.querySelector('[data-poster-sub]');
+      const pCtas = activeLayer.querySelector('[data-poster-ctas]');
+
+      const pTl = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        delay: prevIndex === null ? 0.08 : 0.18,
+      });
+
+      if (pLeft) {
+        gsap.killTweensOf(pLeft);
+        pTl.fromTo(pLeft, { x: -110, opacity: 0 }, { x: 0, opacity: 1, duration: 1.35 }, 0);
+      }
+      if (pRight) {
+        gsap.killTweensOf(pRight);
+        pTl.fromTo(pRight, { x: 110, opacity: 0 }, { x: 0, opacity: 1, duration: 1.35 }, 0);
+      }
+      if (pCrest) {
+        gsap.killTweensOf(pCrest);
+        pTl.fromTo(pCrest, { y: -28, opacity: 0 }, { y: 0, opacity: 1, duration: 1.05 }, 0.12);
+      }
+      if (pTagL) {
+        gsap.killTweensOf(pTagL);
+        pTl.fromTo(pTagL, { x: -85, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2 }, 0.25);
+      }
+      if (pTo) {
+        gsap.killTweensOf(pTo);
+        pTl.fromTo(pTo, { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.75 }, 0.42);
+      }
+      if (pTagR) {
+        gsap.killTweensOf(pTagR);
+        pTl.fromTo(pTagR, { x: 85, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2 }, 0.25);
+      }
+      if (pSub) {
+        gsap.killTweensOf(pSub);
+        pTl.fromTo(pSub, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.95 }, 0.56);
+      }
+      if (pCtas) {
+        gsap.killTweensOf(pCtas);
+        pTl.fromTo(pCtas, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 0.68);
+      }
+
+      return () => {
+        pTl.kill();
+      };
     }
 
     if (!stack) return;
@@ -319,7 +388,7 @@ export const HeroSlider: React.FC = () => {
       <div
         data-slider-parallax
         className="absolute inset-0 overflow-hidden will-change-transform"
-        aria-hidden="true"
+        aria-hidden={current.variant !== 'poster'}
       >
         {SLIDES.map((slide, idx) => {
           const isActive = idx === activeIndex;
@@ -335,26 +404,32 @@ export const HeroSlider: React.FC = () => {
               }}
               className={`absolute inset-0 ${zIndex} ${visibility}`}
             >
-              <img
-                src={slide.image}
-                alt={slide.imageAlt}
-                className="w-full h-full object-cover object-center will-change-transform"
-                loading={idx === 0 ? 'eager' : 'lazy'}
-              />
+              {slide.variant === 'poster' ? (
+                <HeroBrandPoster />
+              ) : (
+                <img
+                  src={slide.image}
+                  alt={slide.imageAlt}
+                  className="w-full h-full object-cover object-center will-change-transform"
+                  loading={idx === 1 ? 'eager' : 'lazy'}
+                />
+              )}
             </div>
           );
         })}
 
-        {/* Clear Light Center Halo (Zero Black Fade, Zero Blur Over Photos) */}
-        <div className="pointer-events-none absolute inset-0 z-30 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.34)_44%,rgba(255,255,255,0)_76%)]" />
       </div>
 
-      {/* Centered Slide Copy */}
-      <div className="relative z-40 flex-1 flex items-center justify-center mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12 py-10 sm:py-12">
+      {/* Centered Slide Copy (Hidden on Poster Slide Because Poster Has Its Own Centerpiece) */}
+      <div
+        className={`relative z-40 flex-1 flex items-center justify-center mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12 py-10 sm:py-12 ${
+          current.variant === 'poster' ? 'pointer-events-none invisible' : ''
+        }`}
+      >
         <div ref={textStackRef} className="max-w-3xl mx-auto text-center flex flex-col items-center">
           <div
             data-anim-pill
-            className="inline-flex items-center gap-2.5 bg-white/85 backdrop-blur-md border border-[#0182DE]/22 px-4 py-1.5 rounded-full mb-5 shadow-[0_8px_22px_-10px_rgba(1,130,222,0.28)] will-change-transform"
+            className="inline-flex items-center gap-2.5 bg-white border border-[#0182DE]/25 px-4 py-1.5 rounded-full mb-5 shadow-[0_8px_22px_-10px_rgba(4,18,38,0.45)] will-change-transform"
           >
             <span className="w-2 h-2 rounded-full bg-[#0182DE] animate-pulse" aria-hidden="true" />
             <span
@@ -368,12 +443,15 @@ export const HeroSlider: React.FC = () => {
 
           <h1
             key={`h1-${current.id}`}
-            className="font-bold text-[clamp(2rem,3.6vw,3.35rem)] leading-[1.09] tracking-[-0.025em] text-[#0A1626] overflow-visible"
+            className="font-bold text-[clamp(2rem,3.6vw,3.35rem)] leading-[1.09] tracking-[-0.025em] text-white overflow-visible [text-shadow:0_4px_24px_rgba(4,18,38,0.92),0_1px_4px_rgba(4,18,38,0.95)]"
           >
             <span data-anim-line-1 className="block will-change-transform">
               {current.titleLine1}
             </span>
-            <span data-anim-line-2 className="block text-[#0182DE] mt-1.5 will-change-transform">
+            <span
+              data-anim-line-2
+              className="block text-[#8FD3FE] mt-1.5 will-change-transform [text-shadow:0_4px_24px_rgba(4,18,38,0.95),0_1px_4px_rgba(4,18,38,0.98)]"
+            >
               {current.titleAccent}
             </span>
           </h1>
@@ -381,13 +459,13 @@ export const HeroSlider: React.FC = () => {
           {/* Sleek Minimal Accent Rule */}
           <span
             aria-hidden="true"
-            className="mt-5 h-[2.5px] w-16 rounded-full bg-gradient-to-r from-[#45B8FC] via-[#0182DE] to-[#0067B8]"
+            className="mt-5 h-[2.5px] w-16 rounded-full bg-gradient-to-r from-[#45B8FC] via-white to-[#F3C46B] shadow-[0_2px_10px_rgba(4,18,38,0.65)]"
           />
 
-          {/* Clean Unboxed Premium Subheadline (No Clunky Card) */}
+          {/* Clean Unboxed Premium Subheadline (Zero White Wash, Zero Blur Over Photos) */}
           <p
             data-anim-copy
-            className="mt-4 max-w-2xl text-[15.5px] sm:text-[17px] leading-[1.68] text-[#17283D] font-medium text-center will-change-transform [text-shadow:0_1px_12px_rgba(255,255,255,0.9)]"
+            className="mt-4 max-w-2xl text-[15.5px] sm:text-[17px] leading-[1.68] text-white font-semibold text-center will-change-transform [text-shadow:0_3px_18px_rgba(4,18,38,0.95),0_1px_4px_rgba(4,18,38,0.98)]"
           >
             {current.highlightCopy}
           </p>
@@ -397,7 +475,7 @@ export const HeroSlider: React.FC = () => {
               <a
                 data-anim-btn-left
                 href={current.ctaTo.slice(1)}
-                className="inline-flex items-center justify-center gap-2 bg-[#0182DE] hover:bg-[#0067B8] text-white px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.07em] transition-all duration-300 rounded-full shadow-[0_14px_30px_-10px_rgba(1,130,222,0.65)] hover:-translate-y-0.5 will-change-transform"
+                className="inline-flex items-center justify-center gap-2 bg-[#0182DE] hover:bg-[#0067B8] text-white px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.07em] transition-all duration-300 rounded-full shadow-[0_14px_30px_-10px_rgba(1,130,222,0.7)] hover:-translate-y-0.5 will-change-transform"
               >
                 {current.ctaLabel}
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -406,7 +484,7 @@ export const HeroSlider: React.FC = () => {
               <Link
                 data-anim-btn-left
                 to={current.ctaTo}
-                className="inline-flex items-center justify-center gap-2 bg-[#0182DE] hover:bg-[#0067B8] text-white px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.07em] transition-all duration-300 rounded-full shadow-[0_14px_30px_-10px_rgba(1,130,222,0.65)] hover:-translate-y-0.5 will-change-transform"
+                className="inline-flex items-center justify-center gap-2 bg-[#0182DE] hover:bg-[#0067B8] text-white px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.07em] transition-all duration-300 rounded-full shadow-[0_14px_30px_-10px_rgba(1,130,222,0.7)] hover:-translate-y-0.5 will-change-transform"
               >
                 {current.ctaLabel}
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -415,7 +493,7 @@ export const HeroSlider: React.FC = () => {
             <Link
               data-anim-btn-right
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-[#0A1626] backdrop-blur-md border border-[#0A1626]/18 hover:border-[#0A1626] text-[#0A1626] hover:text-white px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.07em] transition-all duration-300 rounded-full shadow-[0_10px_24px_-12px_rgba(10,22,38,0.22)] hover:-translate-y-0.5 will-change-transform"
+              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#0A1626] border border-white hover:border-[#0A1626] text-[#0A1626] hover:text-white px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.07em] transition-all duration-300 rounded-full shadow-[0_12px_26px_-10px_rgba(4,18,38,0.45)] hover:-translate-y-0.5 will-change-transform"
             >
               Request a Quote
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -430,7 +508,7 @@ export const HeroSlider: React.FC = () => {
           <div
             role="tablist"
             aria-label="Select hero slide"
-            className="flex-1 grid grid-cols-5 gap-2 sm:gap-3"
+            className="flex-1 grid grid-cols-6 gap-1.5 sm:gap-2.5"
           >
             {SLIDES.map((slide, idx) => {
               const active = idx === activeIndex;
@@ -448,15 +526,24 @@ export const HeroSlider: React.FC = () => {
                       : 'bg-[#0A1626]/55 border-white/25 hover:bg-[#0A1626]/72 hover:border-white/50'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 p-1.5 sm:p-2">
-                    <img
-                      src={slide.image}
-                      alt=""
-                      aria-hidden="true"
-                      className="w-9 h-7 sm:w-12 sm:h-8 rounded-[2px] object-cover shrink-0"
-                    />
+                  <div className="flex items-center gap-2 p-1.5 sm:p-2">
+                    {slide.variant === 'poster' ? (
+                      <span
+                        aria-hidden="true"
+                        className="w-8 h-7 sm:w-11 sm:h-8 rounded-[2px] shrink-0 bg-gradient-to-br from-[#071F3F] via-[#0B3464] to-[#041226] border border-[#F3C46B]/55 inline-flex items-center justify-center text-[9px] font-extrabold tracking-tight text-[#F3C46B]"
+                      >
+                        VV
+                      </span>
+                    ) : (
+                      <img
+                        src={slide.image}
+                        alt=""
+                        aria-hidden="true"
+                        className="w-8 h-7 sm:w-11 sm:h-8 rounded-[2px] object-cover shrink-0"
+                      />
+                    )}
                     <span
-                      className={`hidden md:block text-[12px] font-semibold truncate ${
+                      className={`hidden md:block text-[11.5px] font-semibold truncate ${
                         active ? 'text-[#0A1626]' : 'text-white/90'
                       }`}
                     >

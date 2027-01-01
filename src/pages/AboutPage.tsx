@@ -237,8 +237,10 @@ export const AboutPage: React.FC = () => {
         eyebrow={`About ${COMPANY.legalName}`}
         title="Industrial construction & civil engineering guided by integrity."
         description="Focused on RCC foundations, factory buildings, site development, heavy steel fabrication, PEB erection, and accountable site supervision."
-        image="/images/civil-industrial-construction.webp"
-        imageAlt="Active industrial construction and civil engineering site"
+        image="/images/hero-about-banner.webp"
+        imageAlt="Civil engineer in a safety helmet holding structural blueprints at a construction site with a tower crane at golden sunrise"
+        imageClassName="object-[50%_20%]"
+        overlayClassName="bg-gradient-to-b from-[#081C33]/40 via-[#081C33]/32 to-[#081C33]/50"
       />
 
       {/* Company Overview (White Canvas + Warm Gold-Accented Capability Cards) */}

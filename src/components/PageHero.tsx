@@ -19,6 +19,8 @@ interface PageHeroProps {
   image: string;
   imageAlt: string;
   badge?: React.ReactNode;
+  imageClassName?: string;
+  overlayClassName?: string;
 }
 
 export const PageHero: React.FC<PageHeroProps> = ({
@@ -29,6 +31,8 @@ export const PageHero: React.FC<PageHeroProps> = ({
   image,
   imageAlt,
   badge,
+  imageClassName = 'object-center',
+  overlayClassName = 'bg-[#082F58]/38',
 }) => {
   const heroRef = useRef<HTMLElement | null>(null);
 
@@ -131,9 +135,9 @@ export const PageHero: React.FC<PageHeroProps> = ({
           data-ph-img
           src={image}
           alt={imageAlt}
-          className="w-full h-full object-cover object-center will-change-transform"
+          className={`w-full h-full object-cover ${imageClassName} will-change-transform`}
         />
-        <div className="absolute inset-0 bg-[#082F58]/38" />
+        <div className={`absolute inset-0 ${overlayClassName}`} />
       </div>
 
       <div className="relative z-10 w-full mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-12 sm:py-14">
