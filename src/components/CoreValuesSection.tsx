@@ -213,20 +213,25 @@ export const CoreValuesSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative py-14 sm:py-16 lg:min-h-[calc(100svh-72px)] lg:flex lg:items-center bg-[#0A1626] text-[#F4F7FB] overflow-hidden"
+      className="relative py-14 sm:py-16 lg:min-h-[calc(100svh-72px)] lg:flex lg:items-center bg-gradient-to-br from-[#0E4A84] via-[#0B62AD] to-[#083C70] text-white overflow-hidden"
     >
       <div
         data-cv-grid-bg
-        className="absolute -inset-y-12 inset-x-0 bg-arch-grid-dark pointer-events-none will-change-transform"
+        className="absolute -inset-y-12 inset-x-0 pointer-events-none will-change-transform opacity-[0.09]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, #FFFFFF 1px, transparent 1px), linear-gradient(to bottom, #FFFFFF 1px, transparent 1px)',
+          backgroundSize: '56px 56px',
+        }}
         aria-hidden="true"
       />
       <div
         data-cv-glow
-        className="pointer-events-none absolute -right-24 top-1/4 w-[480px] h-[480px] rounded-full bg-[#0182DE]/16 blur-[120px] will-change-transform"
+        className="pointer-events-none absolute -right-24 top-1/4 w-[480px] h-[480px] rounded-full bg-[#45B8FC]/30 blur-[120px] will-change-transform"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -left-32 bottom-0 w-[360px] h-[360px] rounded-full bg-[#23B2FE]/10 blur-[110px]"
+        className="pointer-events-none absolute -left-32 bottom-0 w-[360px] h-[360px] rounded-full bg-[#D99A2B]/20 blur-[110px]"
         aria-hidden="true"
       />
 
@@ -240,7 +245,7 @@ export const CoreValuesSection: React.FC = () => {
             />
             <span
               data-cv-eyebrow-text
-              className="font-[var(--font-mono)] text-[12.5px] sm:text-[13.5px] font-bold uppercase tracking-[0.14em] text-[#45B8FC]"
+              className="text-[12.5px] sm:text-[13.5px] font-bold uppercase tracking-[0.14em] text-[#F3C46B]"
             >
               Core Values
             </span>
@@ -265,20 +270,20 @@ export const CoreValuesSection: React.FC = () => {
 
         <div
           data-cv-grid
-          className="relative grid grid-cols-1 md:grid-cols-2 border border-white/14 bg-[#0A1626]/65 backdrop-blur-xs rounded-[3px] overflow-hidden"
+          className="relative grid grid-cols-1 md:grid-cols-2 border border-white/25 bg-white/[0.08] backdrop-blur-md rounded-[8px] overflow-hidden shadow-[0_28px_60px_-24px_rgba(4,28,58,0.45)]"
         >
           <div
             data-cv-rule-x
-            className="hidden md:block pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#45B8FC]/45 to-transparent origin-center z-20"
+            className="hidden md:block pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-transparent via-white/45 to-transparent origin-center z-20"
             aria-hidden="true"
           />
           <div
             data-cv-rule-y
-            className="hidden md:block pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1px] bg-gradient-to-b from-transparent via-[#45B8FC]/45 to-transparent origin-center z-20"
+            className="hidden md:block pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1px] bg-gradient-to-b from-transparent via-white/45 to-transparent origin-center z-20"
             aria-hidden="true"
           />
           <span
-            className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#45B8FC] shadow-[0_0_16px_4px_rgba(69,184,252,0.55)] z-30"
+            className="hidden md:block pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#F3C46B] shadow-[0_0_18px_4px_rgba(243,196,107,0.65)] z-30"
             aria-hidden="true"
           />
 
@@ -291,7 +296,7 @@ export const CoreValuesSection: React.FC = () => {
                 key={val.title}
                 data-cv-card
                 onMouseMove={handleMouseMove}
-                className={`group relative p-7 sm:p-9 lg:p-10 overflow-hidden transition-colors duration-500 hover:bg-[#112238]/85 border-white/12 ${
+                className={`group relative p-7 sm:p-9 lg:p-10 overflow-hidden transition-colors duration-500 hover:bg-white/[0.14] border-white/18 ${
                   idx < 3 ? 'border-b md:border-b-0' : ''
                 }`}
                 style={
@@ -315,7 +320,7 @@ export const CoreValuesSection: React.FC = () => {
                 />
                 <span
                   data-cv-watermark
-                  className="pointer-events-none select-none absolute -bottom-2 right-5 font-[var(--font-display)] font-bold text-[46px] sm:text-[58px] leading-none tracking-[0.06em] uppercase text-white/[0.03] group-hover:text-[#45B8FC]/[0.1] transition-colors duration-500 will-change-transform"
+                  className="pointer-events-none select-none absolute -bottom-2 right-5 font-bold text-[46px] sm:text-[58px] leading-none tracking-[0.06em] uppercase text-white/[0.08] group-hover:text-[#F3C46B]/[0.22] transition-colors duration-500 will-change-transform"
                   aria-hidden="true"
                 >
                   {watermarkWord}
@@ -325,7 +330,7 @@ export const CoreValuesSection: React.FC = () => {
                   <div className="flex items-center mb-5">
                     <span
                       data-cv-icon
-                      className="inline-flex w-11 h-11 items-center justify-center rounded-[3px] bg-white/[0.06] border border-white/14 text-[#45B8FC] group-hover:bg-[#0182DE] group-hover:border-[#0182DE] group-hover:text-white group-hover:scale-105 group-hover:shadow-[0_0_24px_-4px_rgba(1,130,222,0.75)] transition-all duration-400"
+                      className="inline-flex w-11 h-11 items-center justify-center rounded-[5px] bg-white/[0.14] border border-white/25 text-[#F3C46B] group-hover:bg-[#F3C46B] group-hover:border-[#F3C46B] group-hover:text-[#072B52] group-hover:scale-105 group-hover:shadow-[0_0_24px_-4px_rgba(243,196,107,0.7)] transition-all duration-400"
                     >
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
@@ -350,7 +355,7 @@ export const CoreValuesSection: React.FC = () => {
                   <div className="mt-2.5 overflow-hidden max-w-lg">
                     <p
                       data-cv-desc-line
-                      className="will-change-transform text-[14.5px] sm:text-[15px] leading-[1.68] text-[#9DB2C9] group-hover:text-[#D5E3F2] transition-colors duration-300"
+                      className="will-change-transform text-[14.5px] sm:text-[15px] leading-[1.68] text-[#DCEBFF] group-hover:text-white transition-colors duration-300"
                     >
                       {val.description}
                     </p>

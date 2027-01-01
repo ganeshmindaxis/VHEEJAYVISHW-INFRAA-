@@ -133,23 +133,8 @@ export const PageHero: React.FC<PageHeroProps> = ({
           alt={imageAlt}
           className="w-full h-full object-cover object-center will-change-transform"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(10,22,38,0.78)_0%,rgba(10,22,38,0.62)_58%,rgba(10,22,38,0.44)_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1626]/55 via-transparent to-[#0A1626]/30" />
+        <div className="absolute inset-0 bg-[#082F58]/38" />
       </div>
-
-      {/* Subtle Prism Light-Refraction Ambient Flares */}
-      <span
-        aria-hidden="true"
-        className="prism-orb absolute -top-24 -left-16 z-0 w-[300px] h-[300px] bg-gradient-to-br from-[#45B8FC]/30 via-[#67E8F9]/15 to-transparent"
-      />
-      <span
-        aria-hidden="true"
-        className="prism-orb prism-orb-delay absolute -bottom-24 right-[8%] z-0 w-[280px] h-[280px] bg-gradient-to-tl from-[#818CF8]/24 via-[#0182DE]/22 to-transparent"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(120deg,transparent_22%,rgba(103,232,249,0.07)_42%,rgba(255,255,255,0.1)_50%,rgba(129,140,248,0.07)_58%,transparent_76%)]"
-      />
 
       <div className="relative z-10 w-full mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-12 sm:py-14">
         <div className="max-w-3xl mx-auto text-center flex flex-col items-center">

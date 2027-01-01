@@ -11,6 +11,8 @@
   --color-brand-blue: #0182DE;
   --color-brand-blue-dark: #0067B8;
   --color-brand-sky: #45B8FC;
+  --color-brand-gold: #D99A2B;
+  --color-brand-gold-soft: #F3C46B;
   --color-ink: #0F1D2E;
   --color-ink-muted: #516276;
 
@@ -303,11 +305,55 @@ button:not(.fixed):not(.absolute)[class*="bg-[#0182DE]"]:not([class*="hover:bg-[
   animation: prism-sweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Subtle shimmering prism flow along eyebrow accent dashes */
+/* Subtle shimmering prism flow along eyebrow accent dashes (blue + sky + subtle gold) */
 main span[class*="h-[2.5px]"] {
-  background: linear-gradient(90deg, #0182de, #45b8fc, #67e8f9, #818cf8, #0182de);
-  background-size: 240% 100%;
-  animation: prism-shimmer 4.5s linear infinite;
+  background: linear-gradient(90deg, #0182de, #45b8fc, #d99a2b, #67e8f9, #0182de);
+  background-size: 260% 100%;
+  animation: prism-shimmer 4.8s linear infinite;
+}
+
+/* Smooth architectural gold-blue accent underline on interactive nav & subtle links */
+.card-elevate::after {
+  background: linear-gradient(90deg, #0182de, #45b8fc, #d99a2b, #67e8f9, #0182de) !important;
+  background-size: 260% 100% !important;
+}
+
+/* Ambient glowing top accent line on sections */
+@keyframes section-glow-slide {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Subtle shimmering badge pulse for active Ongoing indicators */
+@keyframes live-badge-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(1, 130, 222, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(1, 130, 222, 0);
+  }
+}
+
+main [class*="bg-[#0182DE]"][class*="rounded-[2px]"] {
+  animation: live-badge-glow 2.4s ease-in-out infinite;
+}
+
+/* Floating subtle ambient drift for decorative orbs & chips */
+@keyframes soft-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+aside[aria-label="Quick contact actions"] {
+  animation: soft-float 6s ease-in-out infinite;
 }
 
 /* Global kinetic 3D flip / split-tracking hover interaction on page headings */

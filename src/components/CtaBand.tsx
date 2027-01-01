@@ -100,7 +100,7 @@ export const CtaBand: React.FC<CtaBandProps> = ({
     <section
       ref={bandRef}
       data-no-scrub
-      className="relative bg-[#0A1626] text-[#F4F7FB] overflow-hidden border-t border-white/10"
+      className="relative bg-gradient-to-br from-[#082C54] via-[#0A2547] to-[#061A33] text-[#F4F7FB] overflow-hidden border-t border-white/10"
     >
       <div
         data-cta-grid
@@ -109,15 +109,19 @@ export const CtaBand: React.FC<CtaBandProps> = ({
       />
       <div
         data-cta-orb
-        className="absolute -right-24 -top-24 w-[420px] h-[420px] rounded-full bg-[#0182DE]/16 blur-[100px] pointer-events-none will-change-transform"
+        className="absolute -right-24 -top-24 w-[420px] h-[420px] rounded-full bg-[#0182DE]/22 blur-[100px] pointer-events-none will-change-transform"
         aria-hidden="true"
       />
-      <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-14 sm:py-16">
+      <div
+        className="absolute -left-20 -bottom-20 w-[300px] h-[300px] rounded-full bg-[#D99A2B]/14 blur-[95px] pointer-events-none"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 pt-14 pb-20 sm:pt-16 sm:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8">
             <div className="inline-flex items-center gap-3 mb-3.5">
-              <span className="h-[2.5px] w-9 bg-[#45B8FC] rounded-full" aria-hidden="true" />
-              <span className="font-[var(--font-mono)] text-[12.5px] sm:text-[13.5px] uppercase tracking-[0.14em] text-[#45B8FC] font-bold">
+              <span className="h-[2.5px] w-9 bg-[#F3C46B] rounded-full" aria-hidden="true" />
+              <span className="text-[12.5px] sm:text-[13.5px] uppercase tracking-[0.14em] text-[#F3C46B] font-bold">
                 {eyebrow}
               </span>
             </div>

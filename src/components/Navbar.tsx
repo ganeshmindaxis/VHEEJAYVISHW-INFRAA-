@@ -258,10 +258,10 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
 
-        {/* Continuous GSAP Scroll Progress Line */}
+        {/* Continuous Scroll Progress Line (Logo Blue + Sky + Warm Gold Accent) */}
         <div
           ref={progressRef}
-          className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#0182DE] via-[#23B2FE] to-[#0067B8] origin-left scale-x-0 pointer-events-none"
+          className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#0182DE] via-[#45B8FC] via-60% to-[#D99A2B] origin-left scale-x-0 pointer-events-none"
           aria-hidden="true"
         />
       </header>

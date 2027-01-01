@@ -57,6 +57,50 @@ const WHY_CHOOSE_ITEMS = [
 
 export const WhyChooseSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const floodRef = useRef<HTMLDivElement | null>(null);
+  const headWrapRef = useRef<HTMLDivElement | null>(null);
+
+  const handleSectionEnter = (e: React.MouseEvent<HTMLElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sec = sectionRef.current;
+    const flood = floodRef.current;
+    if (!sec || !flood) return;
+
+    const rect = sec.getBoundingClientRect();
+    const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+
+    sec.setAttribute('data-sec-hovered', 'true');
+    gsap.killTweensOf(flood);
+    gsap.fromTo(
+      flood,
+      { clipPath: `circle(0% at ${xPct}% ${yPct}%)` },
+      {
+        clipPath: `circle(155% at ${xPct}% ${yPct}%)`,
+        duration: 0.85,
+        ease: 'power3.out',
+      }
+    );
+  };
+
+  const handleSectionLeave = (e: React.MouseEvent<HTMLElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sec = sectionRef.current;
+    const flood = floodRef.current;
+    if (!sec || !flood) return;
+
+    const rect = sec.getBoundingClientRect();
+    const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+
+    sec.removeAttribute('data-sec-hovered');
+    gsap.killTweensOf(flood);
+    gsap.to(flood, {
+      clipPath: `circle(0% at ${xPct}% ${yPct}%)`,
+      duration: 0.65,
+      ease: 'power3.inOut',
+    });
+  };
 
   useGSAP(
     () => {
@@ -64,89 +108,109 @@ export const WhyChooseSection: React.FC = () => {
       if (prefersReduced || !sectionRef.current) return;
 
       const cards = gsap.utils.toArray<HTMLElement>('[data-wc-card]');
+      const mm = gsap.matchMedia();
 
-      cards.forEach((card, idx) => {
-        const iconBox = card.querySelector('[data-wc-icon]');
-        const titleWords = card.querySelectorAll('[data-wc-word]');
-        const descEl = card.querySelector('[data-wc-desc]');
-        const borderSweep = card.querySelector('[data-wc-bar]');
+      // Desktop 3-column grid: LEFT card enters slowly from RIGHT; RIGHT card enters slowly from LEFT; CENTER rises cleanly
+      mm.add('(min-width: 1024px)', () => {
+        cards.forEach((card, idx) => {
+          const col = idx % 3;
+          const row = Math.floor(idx / 3);
+          const startXPercent = col === 0 ? 115 : col === 2 ? -115 : 0;
+          const startY = col === 1 ? 56 : 18;
+          const startScale = col === 1 ? 0.9 : 0.94;
 
-        const col = idx % 3;
-        const startX = col === 0 ? -24 : col === 2 ? 24 : 0;
+          gsap.set(card, { zIndex: col === 1 ? 10 : col === 0 ? 20 : 25 });
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: '[data-wc-grid]',
-            start: 'top 86%',
-            once: true,
-          },
-          delay: idx * 0.08,
-        });
-
-        tl.fromTo(
-          card,
-          {
-            x: startX,
-            y: 42,
-            rotateX: -22,
-            scale: 0.94,
-            opacity: 0,
-            transformOrigin: '50% 100%',
-          },
-          {
-            x: 0,
-            y: 0,
-            rotateX: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.8,
-            ease: 'power3.out',
-          }
-        );
-
-        if (borderSweep) {
-          tl.fromTo(
-            borderSweep,
-            { scaleX: 0 },
-            { scaleX: 0.22, duration: 0.5, ease: 'power2.out' },
-            '-=0.45'
-          );
-        }
-
-        if (iconBox) {
-          tl.fromTo(
-            iconBox,
-            { scale: 0.55, rotate: -14, opacity: 0 },
-            { scale: 1, rotate: 0, opacity: 1, duration: 0.55, ease: 'back.out(2.2)' },
-            '-=0.52'
-          );
-        }
-
-        if (titleWords.length) {
-          tl.fromTo(
-            titleWords,
-            { yPercent: 112, rotateX: -58, opacity: 0 },
+          gsap.fromTo(
+            card,
             {
-              yPercent: 0,
-              rotateX: 0,
-              opacity: 1,
-              duration: 0.66,
-              stagger: 0.04,
-              ease: 'power3.out',
+              xPercent: startXPercent,
+              y: startY,
+              scale: startScale,
+              opacity: 0.85,
             },
-            '-=0.44'
+            {
+              xPercent: 0,
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: '[data-wc-grid]',
+                start: row === 0 ? 'top 96%' : 'top 82%',
+                end: row === 0 ? 'center 56%' : 'bottom 68%',
+                scrub: 1.45,
+              },
+            }
           );
-        }
 
-        if (descEl) {
-          tl.fromTo(
-            descEl,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.58, ease: 'power3.out' },
-            '-=0.42'
-          );
-        }
+          const iconBox = card.querySelector('[data-wc-icon]');
+          const borderSweep = card.querySelector('[data-wc-bar]');
+          if (borderSweep) {
+            gsap.fromTo(
+              borderSweep,
+              { scaleX: 0 },
+              {
+                scaleX: 0.22,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: '[data-wc-grid]',
+                  start: 'top 78%',
+                  end: 'center 52%',
+                  scrub: 1,
+                },
+              }
+            );
+          }
+          if (iconBox) {
+            gsap.fromTo(
+              iconBox,
+              { scale: 0.65, rotate: col === 0 ? 18 : col === 2 ? -18 : 0 },
+              {
+                scale: 1,
+                rotate: 0,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: '[data-wc-grid]',
+                  start: 'top 88%',
+                  end: 'center 54%',
+                  scrub: 1.2,
+                },
+              }
+            );
+          }
+        });
       });
+
+      // Mobile / Tablet: gentle alternating left/right opposing glide
+      mm.add('(max-width: 1023px)', () => {
+        cards.forEach((card, idx) => {
+          const fromRight = idx % 2 === 0;
+          gsap.fromTo(
+            card,
+            { x: fromRight ? 58 : -58, opacity: 0.45 },
+            {
+              x: 0,
+              opacity: 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                end: 'top 54%',
+                scrub: 1.0,
+              },
+            }
+          );
+        });
+      });
+
+      return () => {
+        try {
+          mm.revert();
+        } catch {
+          // Safe cleanup on route swap
+        }
+      };
     },
     { scope: sectionRef }
   );
@@ -282,19 +346,43 @@ export const WhyChooseSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="scroll-mt-[72px] py-12 sm:py-16 lg:min-h-[calc(100svh-72px)] lg:flex lg:items-center bg-[#F4F7FB] border-b border-[#D0DBE8] overflow-hidden"
+      onMouseEnter={handleSectionEnter}
+      onMouseLeave={handleSectionLeave}
+      className="group/sec relative scroll-mt-[72px] py-12 sm:py-16 lg:min-h-[calc(100svh-72px)] lg:flex lg:items-center bg-gradient-to-br from-[#F0F5FC] via-[#E5EEF9] to-[#DCE8F6] border-b border-[#D0DBE8] overflow-hidden"
     >
-      <div className="w-full mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10">
+      {/* Full-Section Animated Cursor-Origin Background Flood */}
+      <div
+        ref={floodRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-br from-[#072B52] via-[#015BA8] to-[#081F3D] will-change-[clip-path]"
+        style={{ clipPath: 'circle(0% at 50% 50%)' }}
+      >
+        <span
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #9DD7FF 1px, transparent 1px), linear-gradient(to bottom, #9DD7FF 1px, transparent 1px)',
+            backgroundSize: '56px 56px',
+          }}
+        />
+        <span className="absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#45B8FC]/26 blur-[100px]" />
+        <span className="absolute -bottom-24 -left-20 w-[340px] h-[340px] rounded-full bg-[#D99A2B]/18 blur-[96px]" />
+      </div>
+
+      <div className="relative z-10 w-full mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+        <div
+          ref={headWrapRef}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10"
+        >
           <SectionHeading
             eyebrow="Why Choose Us"
             title="Dependable execution designed for modern industry."
             description="Industrial buyers and contractors rely on consistency, transparent communication, and timely delivery."
-            className="max-w-3xl"
+            className="max-w-3xl [&_h2]:transition-colors [&_h2]:duration-300 [&_p]:transition-colors [&_p]:duration-300 [&_[data-sh-eyebrow]]:transition-colors [&_[data-sh-eyebrow]]:duration-300 group-data-[sec-hovered=true]/sec:[&_h2]:!text-white group-data-[sec-hovered=true]/sec:[&_p]:!text-[#DCEBFF] group-data-[sec-hovered=true]/sec:[&_[data-sh-eyebrow]]:!text-[#F3C46B]"
           />
           <Link
             to="/verticals/industrial"
-            className="inline-flex items-center gap-2 border border-[#0182DE] text-[#0067B8] hover:bg-[#0182DE] hover:text-white px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors rounded-[3px] shrink-0 self-start lg:self-auto"
+            className="inline-flex items-center gap-2 border border-[#0182DE] text-[#0067B8] group-data-[sec-hovered=true]/sec:border-[#F3C46B] group-data-[sec-hovered=true]/sec:text-[#F3C46B] group-data-[sec-hovered=true]/sec:bg-white/[0.06] hover:!bg-[#D99A2B] hover:!border-[#D99A2B] hover:!text-white px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.06em] transition-all duration-300 rounded-[3px] shrink-0 self-start lg:self-auto"
           >
             Explore Verticals
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

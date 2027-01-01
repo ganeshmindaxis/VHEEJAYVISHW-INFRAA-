@@ -345,23 +345,8 @@ export const HeroSlider: React.FC = () => {
           );
         })}
 
-        {/* Balanced Airy Daylight Scrim keeping construction photography vivid & text razor-crisp */}
-        <div className="absolute inset-0 z-30 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(244,248,252,0.74)_46%,rgba(10,22,38,0.22)_100%)]" />
-        <div className="absolute inset-0 z-30 bg-gradient-to-t from-[#0A1626]/60 via-transparent to-white/25" />
-
-        {/* Ambient Prism Light-Refraction Flares */}
-        <span
-          aria-hidden="true"
-          className="prism-orb absolute -top-20 left-[12%] z-30 w-[340px] h-[340px] bg-gradient-to-br from-[#45B8FC]/38 via-[#67E8F9]/22 to-transparent"
-        />
-        <span
-          aria-hidden="true"
-          className="prism-orb prism-orb-delay absolute top-[22%] right-[10%] z-30 w-[320px] h-[320px] bg-gradient-to-bl from-[#818CF8]/26 via-[#45B8FC]/24 to-transparent"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-30 bg-[linear-gradient(122deg,transparent_18%,rgba(103,232,249,0.08)_36%,rgba(255,255,255,0.18)_46%,rgba(129,140,248,0.08)_56%,transparent_72%)]"
-        />
+        {/* Clear Light Center Halo (Zero Black Fade, Zero Blur Over Photos) */}
+        <div className="pointer-events-none absolute inset-0 z-30 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.34)_44%,rgba(255,255,255,0)_76%)]" />
       </div>
 
       {/* Centered Slide Copy */}

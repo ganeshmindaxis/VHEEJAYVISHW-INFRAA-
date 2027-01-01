@@ -17,6 +17,7 @@ import { WhyChooseSection } from '../components/WhyChooseSection';
 import { SectionHeading } from '../components/SectionHeading';
 import { COMPANY, KEY_CAPABILITIES } from '../data/company';
 import { SERVICES } from '../data/services';
+import { PROJECTS } from '../data/projects';
 import { TESTIMONIALS } from '../data/testimonials';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -24,7 +25,21 @@ gsap.registerPlugin(ScrollTrigger);
 export const HomePage: React.FC = () => {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const testimonialCardRef = useRef<HTMLDivElement | null>(null);
+  const showcaseRef = useRef<HTMLDivElement | null>(null);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [showcasePhase, setShowcasePhase] = useState<'current' | 'completed'>('completed');
+
+  const showcaseProjects = (
+    showcasePhase === 'completed'
+      ? [
+          PROJECTS.find((p) => p.slug === 'corporate-admin-office-building'),
+          PROJECTS.find((p) => p.slug === 'industrial-plant-civil-structure'),
+        ]
+      : [
+          PROJECTS.find((p) => p.slug === 'industrial-logistics-hub-construction'),
+          PROJECTS.find((p) => p.slug === 'peb-portal-frame-erection'),
+        ]
+  ).filter((p): p is (typeof PROJECTS)[number] => Boolean(p));
 
   const handleTestimonialChange = (nextIndex: number) => {
     const wrapped = (nextIndex + TESTIMONIALS.length) % TESTIMONIALS.length;
@@ -205,6 +220,96 @@ export const HomePage: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
+  // Crossing Left <-> Right slow GSAP ScrollTrigger on 50/50 Featured Showcase
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wrap = showcaseRef.current;
+    if (prefersReduced || !wrap) return;
+
+    const mm = gsap.matchMedia();
+    const leftCard = wrap.querySelector<HTMLElement>('[data-cross-card="0"]');
+    const rightCard = wrap.querySelector<HTMLElement>('[data-cross-card="1"]');
+    if (!leftCard || !rightCard) return;
+
+    // Desktop 50/50: panel resting on LEFT enters slowly from RIGHT; panel resting on RIGHT enters slowly from LEFT
+    mm.add('(min-width: 1024px)', () => {
+      gsap.fromTo(
+        leftCard,
+        { xPercent: 100, scale: 0.94, opacity: 0.85 },
+        {
+          xPercent: 0,
+          scale: 1,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: wrap,
+            start: 'top 95%',
+            end: 'center center',
+            scrub: 1.5,
+          },
+        }
+      );
+      gsap.fromTo(
+        rightCard,
+        { xPercent: -100, scale: 0.94, opacity: 0.85 },
+        {
+          xPercent: 0,
+          scale: 1,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: wrap,
+            start: 'top 95%',
+            end: 'center center',
+            scrub: 1.5,
+          },
+        }
+      );
+    });
+
+    // Mobile/Tablet stacked: smooth gentle opposing slide-in
+    mm.add('(max-width: 1023px)', () => {
+      gsap.fromTo(
+        leftCard,
+        { x: 64, opacity: 0.4 },
+        {
+          x: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: leftCard,
+            start: 'top 92%',
+            end: 'top 52%',
+            scrub: 1.1,
+          },
+        }
+      );
+      gsap.fromTo(
+        rightCard,
+        { x: -64, opacity: 0.4 },
+        {
+          x: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: rightCard,
+            start: 'top 92%',
+            end: 'top 52%',
+            scrub: 1.1,
+          },
+        }
+      );
+    });
+
+    return () => {
+      try {
+        mm.revert();
+      } catch {
+        // Guard against transient ScrollTrigger state during tab/route swaps
+      }
+    };
+  }, [showcasePhase]);
+
   const currentQuote = TESTIMONIALS[activeTestimonial];
 
   return (
@@ -255,12 +360,12 @@ export const HomePage: React.FC = () => {
                     key={cap.code}
                     data-stagger-item
                     data-cap-drift
-                    className="bg-[#F4F7FB] border border-[#D0DBE8] px-4 py-3.5 rounded-[3px] will-change-transform"
+                    className="bg-[#FAF7F2] border border-[#E5DEC9] border-t-[3px] border-t-[#D99A2B] px-4 py-3.5 rounded-[4px] will-change-transform shadow-[0_8px_22px_-16px_rgba(217,154,43,0.3)]"
                   >
-                    <p className="font-[var(--font-mono)] text-[9.5px] uppercase tracking-[0.14em] text-[#0067B8]">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#A87216]">
                       {cap.label}
                     </p>
-                    <p className="mt-1 font-[var(--font-display)] text-xl font-semibold text-[#0A1626]">
+                    <p className="mt-1 text-xl font-bold text-[#0A1626]">
                       {cap.value}
                     </p>
                   </div>
@@ -321,12 +426,20 @@ export const HomePage: React.FC = () => {
       {/* 3. WHY CHOOSE US — GSAP 3D Flip, Parallax & Magnetic Hover */}
       <WhyChooseSection />
 
-      {/* 4. CONSTRUCTION & CIVIL SERVICES OVERVIEW */}
+      {/* 4. CONSTRUCTION & CIVIL SERVICES OVERVIEW (Warm Architectural Ivory Band) */}
       <section
         id="products-overview"
-        className="scroll-mt-[72px] py-12 sm:py-14 lg:min-h-[calc(100svh-72px)] lg:flex lg:items-center bg-[#FFFFFF] border-b border-[#D0DBE8]"
+        className="relative scroll-mt-[72px] py-12 sm:py-16 lg:min-h-[calc(100svh-72px)] lg:flex lg:items-center bg-gradient-to-b from-[#FAF7F2] via-[#F7F3EC] to-[#EFEAE0] border-b border-[#E3DDD0] overflow-hidden"
       >
-        <div className="w-full mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-20 w-[340px] h-[340px] rounded-full bg-[#D99A2B]/10 blur-[96px]"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-16 w-[360px] h-[360px] rounded-full bg-[#0182DE]/10 blur-[100px]"
+        />
+        <div className="relative z-10 w-full mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7" data-reveal>
             <SectionHeading
               eyebrow="Construction & Civil Work"
@@ -399,23 +512,134 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. TESTIMONIALS */}
-      <section className="relative scroll-mt-[72px] py-12 sm:py-16 lg:min-h-[calc(100svh-72px)] lg:flex lg:items-center bg-[#E8EEF6] border-b border-[#D0DBE8] overflow-hidden">
+      {/* 4B. FULL-BLEED 50/50 PROJECTS SHOWCASE (Edge-to-Edge Architectural Split) */}
+      <section className="relative bg-[#1E242B] text-white overflow-hidden">
+        {/* Centered Header Strip */}
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-10 sm:py-12 text-center">
+          <p className="inline-flex items-center justify-center gap-2.5 text-[12.5px] sm:text-[13.5px] font-bold uppercase tracking-[0.16em] text-[#45B8FC]">
+            <span className="h-[2.5px] w-7 rounded-full bg-[#45B8FC]" aria-hidden="true" />
+            {showcasePhase === 'current' ? 'Current Projects' : 'Featured Completed Projects'}
+            <span className="h-[2.5px] w-7 rounded-full bg-[#45B8FC]" aria-hidden="true" />
+          </p>
+          <p className="mt-3 mx-auto max-w-2xl text-[13.5px] sm:text-[14.5px] leading-[1.65] text-[#D3DCE6]">
+            Industrial construction, heavy steel fabrication, and civil engineering builds executed
+            with precision planning, durable structures, and dependable site supervision across
+            Maharashtra.
+          </p>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            {[
+              { key: 'completed' as const, label: 'Completed Showcase' },
+              { key: 'current' as const, label: 'Ongoing Projects' },
+            ].map((tab) => {
+              const active = showcasePhase === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setShowcasePhase(tab.key)}
+                  className={`px-4 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.09em] rounded-full border transition-all duration-250 cursor-pointer ${
+                    active
+                      ? 'bg-[#0182DE] border-[#0182DE] text-white shadow-[0_8px_20px_-8px_rgba(1,130,222,0.6)]'
+                      : 'bg-white/[0.06] border-white/20 text-[#D3DCE6] hover:border-[#45B8FC] hover:text-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.09em] text-[#F3C46B] hover:text-white transition-colors"
+            >
+              View All ({PROJECTS.length})
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Full-Bleed Zero-Gap 50/50 Edge-to-Edge Image Split (Slow Crossing Scroll Swap) */}
+        <div
+          ref={showcaseRef}
+          className="relative grid grid-cols-1 lg:grid-cols-2 gap-0 overflow-hidden bg-[#14191F]"
+        >
+          {showcaseProjects.map((proj, idx) => (
+            <Link
+              key={`${showcasePhase}-${proj.slug}`}
+              data-cross-card={idx}
+              to={`/projects/${proj.slug}`}
+              className={`group relative flex flex-col overflow-hidden bg-[#14191F] will-change-transform ${
+                idx === 0
+                  ? 'z-20 shadow-[24px_0_48px_-24px_rgba(0,0,0,0.55)]'
+                  : 'z-10 shadow-[-24px_0_48px_-24px_rgba(0,0,0,0.45)]'
+              }`}
+            >
+              <div className="relative w-full h-[300px] sm:h-[380px] lg:h-[440px] overflow-hidden">
+                <img
+                  src={proj.image}
+                  alt={proj.imageAlt}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center transition-transform duration-800 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-106"
+                />
+                <span className="absolute top-4 left-4 bg-white/95 text-[#0A1626] text-[10.5px] font-bold uppercase tracking-[0.12em] px-3 py-1 rounded-[3px] shadow-sm">
+                  {proj.category}
+                </span>
+                <span
+                  className={`absolute top-4 right-4 text-[10.5px] font-bold uppercase tracking-[0.12em] px-3 py-1 rounded-[3px] shadow-sm ${
+                    proj.phase === 'current'
+                      ? 'bg-[#0182DE] text-white'
+                      : 'bg-white/95 text-[#0067B8]'
+                  }`}
+                >
+                  {proj.status}
+                </span>
+              </div>
+
+              {/* Signature Dark Caption Strip Below Each Full-Bleed Image */}
+              <div className="px-5 sm:px-7 py-3.5 bg-[#1B2026] border-t border-white/10 group-hover:bg-[#072B52] transition-colors duration-300 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-[12.5px] sm:text-[13.5px] font-bold uppercase tracking-[0.06em] text-[#45B8FC] group-hover:text-white transition-colors truncate">
+                    {proj.title}
+                  </p>
+                  <p className="text-[11.5px] text-[#B8C5D4] truncate">
+                    {proj.location}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#F3C46B] group-hover:text-white shrink-0">
+                  Explore
+                  <ArrowRight
+                    className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. TESTIMONIALS (Deep Royal Sapphire + Warm Gold Contrast Band) */}
+      <section className="relative scroll-mt-[72px] pt-14 pb-20 sm:pt-18 sm:pb-24 lg:min-h-[calc(100svh-72px)] lg:flex lg:items-center bg-gradient-to-br from-[#082F58] via-[#0B4680] to-[#062445] text-white overflow-hidden">
         <span
           data-scrub-text
-          className="pointer-events-none select-none absolute -top-4 left-0 font-[var(--font-display)] font-bold text-[105px] sm:text-[148px] leading-none tracking-[-0.04em] text-[#FFFFFF]/65 uppercase will-change-transform"
+          className="pointer-events-none select-none absolute -top-4 left-0 font-bold text-[105px] sm:text-[148px] leading-none tracking-[-0.03em] text-white/[0.045] uppercase will-change-transform"
           aria-hidden="true"
         >
           PARTNERS
         </span>
         <div
-          className="pointer-events-none absolute -right-28 bottom-0 w-[380px] h-[380px] rounded-full bg-[#0182DE]/10 blur-[110px]"
+          className="pointer-events-none absolute -right-24 top-1/4 w-[380px] h-[380px] rounded-full bg-[#45B8FC]/18 blur-[110px]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -left-24 bottom-0 w-[320px] h-[320px] rounded-full bg-[#D99A2B]/14 blur-[100px]"
           aria-hidden="true"
         />
         <div className="relative z-10 w-full mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             <div className="lg:col-span-5" data-reveal>
               <SectionHeading
+                tone="dark"
                 eyebrow="Testimonials"
                 title="Trusted voice of our project partners."
                 description="Read how project owners, consultants, and site partners describe working with our construction and civil engineering team."
@@ -426,7 +650,7 @@ export const HomePage: React.FC = () => {
                   type="button"
                   onClick={() => handleTestimonialChange(activeTestimonial - 1)}
                   aria-label="Previous testimonial"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#C2D0DF] text-[#0A1626] hover:bg-[#0182DE] hover:border-[#0182DE] hover:text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/12 border border-white/25 text-white hover:bg-[#D99A2B] hover:border-[#D99A2B] hover:text-white transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -434,11 +658,11 @@ export const HomePage: React.FC = () => {
                   type="button"
                   onClick={() => handleTestimonialChange(activeTestimonial + 1)}
                   aria-label="Next testimonial"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#C2D0DF] text-[#0A1626] hover:bg-[#0182DE] hover:border-[#0182DE] hover:text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/12 border border-white/25 text-white hover:bg-[#D99A2B] hover:border-[#D99A2B] hover:text-white transition-colors cursor-pointer"
                 >
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
-                <span className="ml-2 font-[var(--font-mono)] text-[12px] text-[#516276]">
+                <span className="ml-2 text-[12.5px] font-semibold text-[#F3C46B]">
                   0{activeTestimonial + 1} / 0{TESTIMONIALS.length}
                 </span>
               </div>
@@ -447,13 +671,13 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-7" data-reveal>
               <div
                 ref={testimonialCardRef}
-                className="bg-white border border-[#D0DBE8] p-7 sm:p-10 rounded-[3px] shadow-[0_24px_48px_-26px_rgba(10,22,38,0.16)]"
+                className="bg-white border border-white/80 border-t-[4px] border-t-[#D99A2B] p-7 sm:p-10 rounded-[6px] shadow-[0_28px_56px_-22px_rgba(2,18,38,0.55)]"
               >
                 <div className="flex items-center justify-between gap-4 mb-6">
-                  <span className="inline-flex w-10 h-10 items-center justify-center rounded-full bg-[#0182DE]/10 text-[#0182DE]">
+                  <span className="inline-flex w-11 h-11 items-center justify-center rounded-full bg-[#D99A2B]/15 text-[#B97E18]">
                     <Quote className="w-5 h-5" aria-hidden="true" />
                   </span>
-                  <span className="font-[var(--font-mono)] text-[10px] uppercase tracking-[0.14em] bg-[#0182DE]/8 text-[#0067B8] px-3 py-1 rounded-full">
+                  <span className="text-[10.5px] font-bold uppercase tracking-[0.12em] bg-[#0182DE]/10 text-[#0067B8] px-3.5 py-1 rounded-full">
                     {currentQuote.projectType}
                   </span>
                 </div>
@@ -489,8 +713,8 @@ export const HomePage: React.FC = () => {
                     onClick={() => handleTestimonialChange(idx)}
                     className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                       idx === activeTestimonial
-                        ? 'w-8 bg-[#0182DE]'
-                        : 'w-2 bg-[#BCCAD9] hover:bg-[#0182DE]/50'
+                        ? 'w-8 bg-[#F3C46B]'
+                        : 'w-2 bg-white/35 hover:bg-[#F3C46B]/70'
                     }`}
                   />
                 ))}
