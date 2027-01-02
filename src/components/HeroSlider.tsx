@@ -20,6 +20,7 @@ interface HeroSlide {
   ctaLabel: string;
   ctaTo: string;
   variant?: 'photo' | 'poster';
+  imageClassName?: string;
 }
 
 const SLIDES: HeroSlide[] = [
@@ -39,25 +40,46 @@ const SLIDES: HeroSlide[] = [
     ctaTo: '/projects',
   },
   {
-    id: 'campus',
-    label: 'Corporate & Industrial',
+    id: 'family-homes',
+    label: 'Built for Life',
     eyebrow: COMPANY.legalName,
-    titleLine1: 'Building Strong Infrastructure.',
-    titleAccent: 'Civil Excellence That Lasts.',
+    titleLine1: 'Built for Lasting Comfort.',
+    titleAccent: 'Spaces Families Trust.',
     highlightCopy: (
       <>
-        Dependable{' '}
-        <span className="text-[#F3C46B] font-bold">industrial building construction</span>,{' '}
-        <span className="text-[#F3C46B] font-bold">RCC foundations</span>,{' '}
-        <span className="text-[#F3C46B] font-bold">heavy steel fabrication</span>, and{' '}
-        <span className="text-[#F3C46B] font-bold">turnkey civil engineering</span> across
-        Maharashtra.
+        Every project rests on{' '}
+        <span className="text-[#F3C46B] font-bold">strong RCC structures</span>,{' '}
+        <span className="text-[#F3C46B] font-bold">safe residential towers</span>, and{' '}
+        <span className="text-[#F3C46B] font-bold">disciplined civil quality</span> made to
+        endure for generations.
       </>
     ),
-    image: '/images/hero-fresh-campus.webp',
-    imageAlt: 'Bright morning architectural view of a modern white-and-blue corporate and engineering campus in Pune',
+    image: '/images/hero-family-homes.webp',
+    imageAlt: 'Happy family smiling together inside a bright modern sunlit home',
+    imageClassName: 'object-[68%_18%]',
+    ctaLabel: 'View Projects',
+    ctaTo: '/projects',
+  },
+  {
+    id: 'engineering-plan',
+    label: 'Planning & QA/QC',
+    eyebrow: 'Engineering & Site Supervision',
+    titleLine1: 'Precision Planning on Paper.',
+    titleAccent: 'Exact Execution on Site.',
+    highlightCopy: (
+      <>
+        Thorough{' '}
+        <span className="text-[#F3C46B] font-bold">structural drawing review</span>,{' '}
+        <span className="text-[#F3C46B] font-bold">BOQ estimation &amp; cost control</span>, and
+        rigorous <span className="text-[#F3C46B] font-bold">QA/QC supervision</span> at every
+        stage.
+      </>
+    ),
+    image: '/images/hero-engineering-plan.webp',
+    imageAlt: 'Civil engineer marking structural blueprints beside a white hard hat, tape measure, and rising RCC tower at sunset',
+    imageClassName: 'object-[50%_58%]',
     ctaLabel: 'Explore Services',
-    ctaTo: '/#products-overview',
+    ctaTo: '/services',
   },
   {
     id: 'towers',
@@ -96,45 +118,6 @@ const SLIDES: HeroSlide[] = [
     imageAlt: 'Spotless completed wide-span white-and-blue PEB factory complex under bright daylight',
     ctaLabel: 'Explore Industrial',
     ctaTo: '/verticals/industrial',
-  },
-  {
-    id: 'construction',
-    label: 'Civil Construction',
-    eyebrow: 'Active Site Execution',
-    titleLine1: 'Foundations & Civil Engineering.',
-    titleAccent: 'Strength From the Ground Up.',
-    highlightCopy: (
-      <>
-        Accurate{' '}
-        <span className="text-[#F3C46B] font-bold">RCC plinths, columns &amp; footings</span>{' '}
-        backed by strict{' '}
-        <span className="text-[#F3C46B] font-bold">QA/QC checks &amp; site supervision</span>{' '}
-        on every active build.
-      </>
-    ),
-    image: '/images/hero-fresh-construction.webp',
-    imageAlt: 'Bright daytime view of rising RCC columns and steel portal frames under active construction',
-    ctaLabel: 'View Civil Works',
-    ctaTo: '/services#rcc-concrete-foundations',
-  },
-  {
-    id: 'fabrication',
-    label: 'Steel Fabrication',
-    eyebrow: 'Heavy Steel & PEB Bays',
-    titleLine1: 'Heavy Steel Fabrication & PEB.',
-    titleAccent: 'Wide Spans. Exact Alignment.',
-    highlightCopy: (
-      <>
-        Precision{' '}
-        <span className="text-[#F3C46B] font-bold">portal frames, crane gantry beams</span>, and{' '}
-        <span className="text-[#F3C46B] font-bold">clear-span industrial sheds</span> engineered
-        for durability and safety.
-      </>
-    ),
-    image: '/images/hero-fresh-fabrication.webp',
-    imageAlt: 'Daylight interior of a massive completed heavy structural steel fabrication hall with skylight rafters',
-    ctaLabel: 'View Fabrication',
-    ctaTo: '/services#structural-steel-peb-erection',
   },
 ];
 
@@ -410,7 +393,9 @@ export const HeroSlider: React.FC = () => {
                 <img
                   src={slide.image}
                   alt={slide.imageAlt}
-                  className="w-full h-full object-cover object-center will-change-transform"
+                  className={`w-full h-full object-cover ${
+                    slide.imageClassName ?? 'object-center'
+                  } will-change-transform`}
                   loading={idx === 1 ? 'eager' : 'lazy'}
                 />
               )}
@@ -508,7 +493,7 @@ export const HeroSlider: React.FC = () => {
           <div
             role="tablist"
             aria-label="Select hero slide"
-            className="flex-1 grid grid-cols-6 gap-1.5 sm:gap-2.5"
+            className="flex-1 grid grid-cols-5 gap-2 sm:gap-3"
           >
             {SLIDES.map((slide, idx) => {
               const active = idx === activeIndex;
@@ -526,11 +511,11 @@ export const HeroSlider: React.FC = () => {
                       : 'bg-[#0A1626]/55 border-white/25 hover:bg-[#0A1626]/72 hover:border-white/50'
                   }`}
                 >
-                  <div className="flex items-center gap-2 p-1.5 sm:p-2">
+                  <div className="flex items-center gap-2.5 p-1.5 sm:p-2">
                     {slide.variant === 'poster' ? (
                       <span
                         aria-hidden="true"
-                        className="w-8 h-7 sm:w-11 sm:h-8 rounded-[2px] shrink-0 bg-gradient-to-br from-[#071F3F] via-[#0B3464] to-[#041226] border border-[#F3C46B]/55 inline-flex items-center justify-center text-[9px] font-extrabold tracking-tight text-[#F3C46B]"
+                        className="w-9 h-7 sm:w-12 sm:h-8 rounded-[2px] shrink-0 bg-gradient-to-br from-[#071F3F] via-[#0B3464] to-[#041226] border border-[#F3C46B]/55 inline-flex items-center justify-center text-[9.5px] font-extrabold tracking-tight text-[#F3C46B]"
                       >
                         VV
                       </span>
@@ -539,11 +524,11 @@ export const HeroSlider: React.FC = () => {
                         src={slide.image}
                         alt=""
                         aria-hidden="true"
-                        className="w-8 h-7 sm:w-11 sm:h-8 rounded-[2px] object-cover shrink-0"
+                        className="w-9 h-7 sm:w-12 sm:h-8 rounded-[2px] object-cover shrink-0"
                       />
                     )}
                     <span
-                      className={`hidden md:block text-[11.5px] font-semibold truncate ${
+                      className={`hidden md:block text-[12px] font-semibold truncate ${
                         active ? 'text-[#0A1626]' : 'text-white/90'
                       }`}
                     >

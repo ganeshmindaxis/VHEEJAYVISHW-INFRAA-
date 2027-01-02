@@ -8,6 +8,64 @@ import { SERVICES } from '../data/services';
 
 type FilterKey = 'all' | 'civil' | 'structural';
 
+interface LifecycleStage {
+  id: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+  imageClassName?: string;
+  items: string[];
+}
+
+const LIFECYCLE_STAGES: LifecycleStage[] = [
+  {
+    id: 'industrial-project-construction',
+    title: 'Industrial Project Construction',
+    image: '/images/lifecycle-industrial-construction.webp',
+    imageAlt:
+      'Three civil engineers reviewing industrial structural blueprints with a yellow safety hard hat on a sunlit conference table',
+    imageClassName: 'object-[50%_30%]',
+    items: ['Assessment', 'Budgeting', 'Scheduling', 'Value Addition'],
+  },
+  {
+    id: 'planning-implementation',
+    title: 'Planning & Implementation',
+    image: '/images/lifecycle-planning-implementation.webp',
+    imageAlt:
+      'Civil engineer interacting with luminous structural wireframe geometry and project timeline bars on a transparent glass display',
+    items: [
+      'Field Engineering',
+      'Material Testing and Inspection',
+      'Procurement Services',
+      'Quality Assurance / Quality Control',
+      'Site Supervision',
+    ],
+  },
+  {
+    id: 'construction-management',
+    title: 'Construction Management',
+    image: '/images/lifecycle-construction-management.webp',
+    imageAlt:
+      'Project director in a dark suit holding a white hard hat beside architectural elevation sketches etched on a glass partition',
+    imageClassName: 'object-[50%_18%]',
+    items: [
+      'Project Management',
+      'Site Evaluation',
+      'Cost Planning',
+      'Technical Surveys',
+    ],
+  },
+  {
+    id: 'project-commissioning',
+    title: 'Project Commissioning',
+    image: '/images/lifecycle-project-commissioning.webp',
+    imageAlt:
+      'Senior site engineer in safety vest and hard hat shaking hands with a client director inside a completed sunlit steel facility',
+    imageClassName: 'object-[50%_24%]',
+    items: ['Operation', 'Maintenance', 'Safety', 'Reliability'],
+  },
+];
+
 export const ServicesPage: React.FC = () => {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const { hash } = useLocation();
@@ -174,6 +232,90 @@ export const ServicesPage: React.FC = () => {
           );
         })}
       </div>
+
+      {/* Project Execution Lifecycle — Alternating 4-Stage Delivery Model */}
+      <section className="bg-white border-t border-[#D0DBE8] overflow-hidden">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 pt-14 sm:pt-18 pb-6 text-center">
+          <div className="inline-flex items-center justify-center gap-3 mb-3">
+            <span className="h-[2.5px] w-8 bg-[#0182DE] rounded-full" aria-hidden="true" />
+            <span className="text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#0067B8]">
+              Project Delivery Model
+            </span>
+            <span className="h-[2.5px] w-8 bg-[#0182DE] rounded-full" aria-hidden="true" />
+          </div>
+          <h2 className="text-[clamp(1.75rem,3vw,2.55rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[#0A1626]">
+            End-to-end execution from assessment to commissioning.
+          </h2>
+          <p className="mt-3 max-w-2xl mx-auto text-[15px] leading-[1.68] text-[#516276]">
+            Structured coordination across every construction milestone—delivering predictable
+            schedules, verified quality checks, and safe handover.
+          </p>
+        </div>
+
+        <div className="divide-y divide-[#E2EAF2]">
+          {LIFECYCLE_STAGES.map((stage, idx) => {
+            const reverse = idx % 2 === 1;
+            const surface = idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F6F9]';
+
+            return (
+              <div
+                key={stage.id}
+                id={stage.id}
+                className={`scroll-mt-[72px] py-12 sm:py-16 ${surface}`}
+              >
+                <div
+                  data-service-block
+                  className="w-full mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12"
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                    {/* Image */}
+                    <div
+                      className={`lg:col-span-6 ${reverse ? 'lg:order-2' : 'lg:order-1'}`}
+                    >
+                      <div className="img-zoom-wrap rounded-[5px] border border-[#D0DBE8] overflow-hidden bg-[#0F223A] shadow-[0_18px_40px_-24px_rgba(10,22,38,0.22)]">
+                        <img
+                          src={stage.image}
+                          alt={stage.imageAlt}
+                          className={`w-full aspect-[16/10] object-cover ${
+                            stage.imageClassName ?? 'object-center'
+                          }`}
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Checklist Content */}
+                    <div
+                      className={`lg:col-span-6 ${reverse ? 'lg:order-1' : 'lg:order-2'}`}
+                    >
+                      <h3 className="text-[clamp(1.55rem,2.4vw,2.1rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#0A1626]">
+                        {stage.title}
+                      </h3>
+                      <span
+                        aria-hidden="true"
+                        className="mt-3 block h-[3px] w-14 rounded-full bg-gradient-to-r from-[#0182DE] to-[#45B8FC]"
+                      />
+                      <ul className="mt-6 space-y-3.5">
+                        {stage.items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-3 text-[15.5px] sm:text-[16px] font-medium text-[#1E2D40]"
+                          >
+                            <span className="inline-flex w-6 h-6 items-center justify-center rounded-full bg-[#0182DE]/12 text-[#0067B8] shrink-0">
+                              <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <CtaBand
         eyebrow="Custom Schedules Welcome"
